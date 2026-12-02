@@ -60,7 +60,10 @@ export default function ContactJa() {
           className="flex items-center justify-center gap-2 rounded-xl bg-[#06C755] px-4 py-4 text-sm font-bold text-white shadow-lg transition-colors hover:bg-[#05b34d]"
         >
           <LineIcon />
-          LINEで無料相談
+          <span className="flex flex-col items-center leading-tight">
+            <span>LINEで無料相談</span>
+            <span className="mt-1 text-xs font-medium">認証済LINE公式アカウント</span>
+          </span>
         </a>
       </div>
 
@@ -94,11 +97,14 @@ export default function ContactJa() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackEvent('cta_click', { location: 'contact_success', type: 'line', page_path: window.location.pathname })}
-            aria-label="LINEで相談を続ける（新しいタブで開く）"
+            aria-label="認証済LINE公式アカウントで相談を続ける（新しいタブで開く）"
             className="mb-4 flex w-full items-center justify-center gap-3 rounded-xl bg-[#06C755] px-4 py-4 font-bold text-white shadow-lg transition-all hover:bg-[#05b34d]"
           >
             <LineIcon />
-            公式LINEで相談を続ける
+            <span className="flex flex-col items-center leading-tight">
+              <span>公式LINEで相談を続ける</span>
+              <span className="mt-1 text-xs font-medium">認証済LINE公式アカウント</span>
+            </span>
           </a>
           <p className="text-xs text-gray-500 mb-3">LINE追加後に「相談」と送ると、すぐにやり取りを始められます。</p>
           <div className="text-xs text-gray-500 bg-white border border-gray-100 rounded-lg p-3 text-left space-y-1">
