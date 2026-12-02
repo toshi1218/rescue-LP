@@ -360,10 +360,13 @@ const Footer: React.FC = () => {
               rel="noopener noreferrer"
               onClick={() => trackEvent('cta_click', { location: 'footer', type: 'line', page_path: window.location.pathname })}
               className="w-full flex items-center justify-center gap-3 bg-[#06C755] hover:bg-[#05b34d] text-white font-bold py-4 rounded-xl shadow-lg transition-all"
-              aria-label="LINEで相談する（新しいタブで開く）"
+              aria-label="認証済LINE公式アカウントで相談する（新しいタブで開く）"
             >
               <LineIcon />
-              LINEで相談する
+              <span className="flex flex-col items-center leading-tight">
+                <span>LINEで相談する</span>
+                <span className="mt-1 text-xs font-medium">認証済LINE公式アカウント</span>
+              </span>
             </a>
           ) : (
             <a
