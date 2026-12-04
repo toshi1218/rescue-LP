@@ -617,11 +617,12 @@ npm run build    # runs lint-seo.sh → vite build → prerender.ts
 - `docs/merge-schedule.md` の「完了済み」表は 8/26〜11/23 が未記載で、この期間はローリングバケツの累積チェックが効いていなかった。
 - GSC 直近3か月（9/2〜12/1）: 全130ページ中、表示10回以下・クリック0が68ページ。クリックがあるのは33ページ、上位10ページで全クリックの65%。
 
-### PR #523（ドラフト・main未マージ）— Googleのみnoindex 第2弾・34ページ
+### PR #523（ドラフト・main未マージ）— Googleのみnoindex 第2弾・32ページ
 
-- `GOOGLEBOT_NOINDEX_PATHS` に34ページ追加（第1弾 #507 の14ページと合わせて48ページ）。
+- `GOOGLEBOT_NOINDEX_PATHS` に32ページ追加（第1弾 #507 の14ページと合わせて46ページ）。
 - 国別テンプレート19ページのうち17ページがGoogle noindex。残すのは `/en/qatar/`（表示243・クリック3。実案件ベースで書き直す候補）と `/en/germany/`（新設・独自内容）。`/en/sweden/` `/en/norway/` は表示があるがクリック0・同文率32〜33%のため対象に含めた。
 - 選定基準: 3か月の表示0〜10・クリック0。**hreflang の相手に表示実績（11回以上）があるページは入れない。**
+- **現地レポートは残す**（`/en/dfa-apostille-cebu-report/` `/ja/dfa-apostille-genchi-report/`）。GA4 で ChatGPT 経由（session source に chatgpt）を確認したところ、過去12か月の訪問234回・キーイベント率24%（サイト全体4%）で、着地1位は現地レポート `/en/psa-crs-cebu-report/`（61回・キーイベント37）。noindex 対象32ページに ChatGPT 経由の着地はゼロ。
 - 意図的に残したページ: サービス・料金案内（`/ja/apostille-ryokin/` `/ja/honyaku/` `/ja/driver-record/`）、個人情報・データ管理4ページ、韓国語ページ、9月以降の新設4ページ、相手ページに実績がある9ページ。
 - **マージは 2026-12-11 以降・単独デプロイ**（#520 の宣言が明けてから）。20ページ超のため、マージ後14日は構造・共通コンポーネント変更を止める。ユーザーの「main merge」入力とチェックカードが必要。
 

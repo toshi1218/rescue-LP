@@ -85,8 +85,9 @@ const GOOGLEBOT_NOINDEX_PATHS = new Set<string>([
   // hreflang の相手に表示実績（3か月で11回以上）があるページは入れていない。
   '/en/psa-late-registration/',
   '/ja/psa-late-registration/',
-  '/en/dfa-apostille-cebu-report/',
-  '/ja/dfa-apostille-genchi-report/',
+  // 現地レポート（/en/dfa-apostille-cebu-report/・/ja/dfa-apostille-genchi-report/）は
+  // 一次情報のため対象から外した（2026-12-04 ユーザー判断。同種の
+  // /en/psa-crs-cebu-report/ が ChatGPT 経由の着地1位）。
   '/en/new-zealand/',
   '/en/nbi-clearance-online/',
   '/en/psa-online/',
