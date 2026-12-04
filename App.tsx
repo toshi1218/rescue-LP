@@ -68,6 +68,7 @@ const NaturalizationJa = lazy(() => import('./pages/NaturalizationJa'));
 const EApostilleFukaJa = lazy(() => import('./pages/EApostilleFukaJa'));
 const PrcApostilleJa = lazy(() => import('./pages/PrcApostilleJa'));
 const LtoRecordCheckJa = lazy(() => import('./pages/LtoRecordCheckJa'));
+const LtoRecordCheckEn = lazy(() => import('./pages/LtoRecordCheckEn'));
 const DataSecurityJa = lazy(() => import('./pages/DataSecurityJa'));
 const DataSecurityEn = lazy(() => import('./pages/DataSecurityEn'));
 const DataSecurityKo = lazy(() => import('./pages/DataSecurityKo'));
@@ -283,6 +284,8 @@ export default function App() {
         <Route path="/ja/e-apostille-fuka/" element={<EApostilleFukaJa />} />
         <Route path="/ja/prc-apostille" element={<Navigate to="/ja/prc-apostille/" replace />} />
         <Route path="/ja/prc-apostille/" element={<PrcApostilleJa />} />
+        <Route path="/en/lto-license-record-check" element={<Navigate to="/en/lto-license-record-check/" replace />} />
+        <Route path="/en/lto-license-record-check/" element={<LtoRecordCheckEn />} />
         <Route path="/ja/lto-menkyo-kiroku-kakunin" element={<Navigate to="/ja/lto-menkyo-kiroku-kakunin/" replace />} />
         <Route path="/ja/lto-menkyo-kiroku-kakunin/" element={<LtoRecordCheckJa />} />
         <Route path="/ja/data-security" element={<Navigate to="/ja/data-security/" replace />} />
