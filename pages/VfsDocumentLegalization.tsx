@@ -1,9 +1,15 @@
-import DocumentSupportLayout, { SupportSection } from '../components/DocumentSupportLayout';
-import StepList from '../components/StepList';
+import type { ReactNode } from 'react';
+import DocumentSupportLayout from '../components/DocumentSupportLayout';
 import FaqSection from '../components/FaqSection';
-import CtaBox from '../components/CtaBox';
 import RelatedArticles from '../components/RelatedArticles';
 import type { DocumentSupportLang } from '../lib/documentSupportPages';
+
+function RoutePanel({ title, children }: { title: string; children: ReactNode }) {
+  return <section className="mb-12 border-t border-secondary/15 pt-7">
+    <h2 className="mb-5 text-xl md:text-2xl font-bold text-secondary">{title}</h2>
+    <div className="space-y-4 text-base leading-relaxed text-gray-700">{children}</div>
+  </section>;
+}
 
 export default function VfsDocumentLegalization({ lang }: { lang: DocumentSupportLang }) {
   const ja = lang === 'ja';
@@ -18,11 +24,54 @@ export default function VfsDocumentLegalization({ lang }: { lang: DocumentSuppor
     { q: 'Does this cover visa decisions or biometrics?', a: 'This service coordinates document authentication. We do not promise visa issuance or a favourable decision, and cannot provide another person’s fingerprints, facial capture or other personal biometrics.' },
     { q: 'What are the total price, timeline and guarantees?', a: 'We quote after reviewing the destination, documents, copies, existing authentication, submission route and delivery address. Retrieval, DFA, VFS, embassy review and delivery are separate stages. Closures, additional checks or deficiencies can cause delays. Successful authentication and acceptance by the receiving authority are not guaranteed.' },
   ];
-  return <DocumentSupportLayout kind="vfs" lang={lang} subtitle={ja ? '提出先からVFS・Legalization・MoFAを指定された方へ。国と書類に合う認証ルートを確認し、取得から配送まで手配します。' : 'Asked to use VFS, embassy legalization or MoFA attestation? We check the route for your destination and document before coordinating retrieval and delivery.'}>
-    <SupportSection title={ja ? 'このようなときにご相談ください' : 'When to contact us'}>
-      <p>{ja ? '「アポスティーユだけでは足りない」「どのVFS窓口に出せばよいか分からない」「海外にいて書類をそろえられない」。提出先の指示をもとに、必要な工程と代理対応の可否を整理します。' : 'An Apostille may not meet your receiving authority’s instructions, the correct VFS service may be unclear, or you may need Philippine documents while overseas. We review the written requirements and check what can be handled locally.'}</p>
-    </SupportSection>
-    <SupportSection title={ja ? 'Visa・Biometrics・Legalization・Attestationの違い' : 'Visa, biometrics, legalization and attestation'}>
+  return <DocumentSupportLayout kind="vfs" lang={lang}>
+    <header className="mb-10 grid gap-7 md:grid-cols-[minmax(0,1fr)_15rem] md:items-end">
+      <div>
+        <p className="mb-4 text-sm font-semibold tracking-wide text-secondary/70">{ja ? '国別の書類認証ルートを確認' : 'Find your document authentication route'}</p>
+        <h1 className="text-3xl md:text-4xl font-bold leading-tight text-secondary text-balance">{ja ? 'VFS Globalでの書類認証・大使館認証代行' : 'VFS Global Document Legalization & Attestation Support'}</h1>
+        <p className="mt-5 text-base leading-relaxed text-gray-700">{ja ? '提出先からVFSやMoFAを指定されても、国によって入口も代理申請の条件も異なります。まず必要な認証を選び、その条件に合わせて書類取得から国際配送まで手配します。' : 'A request to use VFS or MoFA does not identify one universal process. Start with the destination and required authentication; we then coordinate retrieval, permitted submission and onward delivery around that route.'}</p>
+      </div>
+      <aside className="border-l-4 border-primary bg-white p-5">
+        <p className="mb-3 font-bold text-secondary">{ja ? '見積もり前に確認すること' : 'Before we quote'}</p>
+        <ul className="space-y-2 text-base text-gray-700">
+          <li>{ja ? '提出先の国と機関' : 'Destination and receiving office'}</li>
+          <li>{ja ? '書類名と現在の認証' : 'Document and existing authentication'}</li>
+          <li>{ja ? '必要期限と配送先' : 'Deadline and delivery destination'}</li>
+        </ul>
+        <a href={`/${lang}/contact/`} className="mt-5 inline-block font-bold text-secondary underline underline-offset-4">{ja ? '受付条件を相談する' : 'Ask about your route'}</a>
+      </aside>
+    </header>
+
+    <nav className="mb-9 flex flex-wrap gap-x-6 gap-y-3 border-y border-secondary/10 py-4 text-base" aria-label={ja ? 'このページの案内' : 'On this page'}>
+      <a className="underline underline-offset-4" href="#vfs-country-routes">{ja ? '国別比較' : 'Compare routes'}</a>
+      <a className="underline underline-offset-4" href="#vfs-services">{ja ? 'サービスと必要書類' : 'Scope and documents'}</a>
+      <a className="underline underline-offset-4" href="#vfs-quote">{ja ? '見積もり相談' : 'Request a quotation'}</a>
+    </nav>
+
+    <section id="vfs-country-routes" className="mb-9 scroll-mt-24">
+      <h2 className="mb-4 text-2xl font-bold text-secondary">{ja ? '提出先によって、認証の入口が違います' : 'The destination changes the process'}</h2>
+      <div className="overflow-x-auto rounded-xl border border-secondary/15 bg-white" role="region" aria-label={ja ? '国別認証ルート比較表' : 'Country authentication route comparison'} tabIndex={0}>
+        <table className="w-full min-w-[36rem] text-left text-base leading-relaxed">
+          <caption className="sr-only">{ja ? '国別の認証、事前準備、代理提出条件' : 'Authentication, preparation and representation by destination'}</caption>
+          <thead className="bg-secondary text-white"><tr>{(ja ? ['提出先', '必要な認証ルート', '提出方法の注意'] : ['Destination', 'Authentication route', 'Submission condition']).map(label => <th key={label} scope="col" className="p-4 align-top font-semibold first:whitespace-nowrap">{label}</th>)}</tr></thead>
+          <tbody className="divide-y divide-secondary/10">
+            <tr><th scope="row" className="p-4 align-top whitespace-nowrap">{ja ? 'ドイツ' : 'Germany'}</th><td className="p-4 align-top">{ja ? 'PSA書類・紙DFA Authenticationの準備後、VFS経由で大使館Legalization' : 'PSA document and physical DFA Authentication, then VFS intake for Embassy legalization'}</td><td className="p-4 align-top">{ja ? '予約、署名済み委任状、本人IDの条件を確認' : 'Check appointment, signed authorization and owner ID requirements'}</td></tr>
+            <tr><th scope="row" className="p-4 align-top whitespace-nowrap">UAE</th><td className="p-4 align-top">{ja ? 'DFA事前認証・UAE大使館・UAE MoFA Attestation' : 'Prior DFA authentication, UAE Embassy and UAE MoFA attestation'}</td><td className="p-4 align-top">{ja ? 'センターの代理提出・受領は近親者に限定' : 'In-centre proxy submission and collection limited to immediate blood relatives'}</td></tr>
+            <tr><th scope="row" className="p-4 align-top whitespace-nowrap">{ja ? 'その他' : 'Other destinations'}</th><td className="p-4 align-top">{ja ? '国別の公式受付サービスから確認' : 'Confirm the official country service first'}</td><td className="p-4 align-top">{ja ? 'VFS拠点があるだけでは認証対応を確約しない' : 'A VFS centre listing alone does not establish authentication coverage'}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-base leading-relaxed text-gray-600">{ja ? 'この比較は認証ルートの選び方です。ビザ発給や、本人の指紋・顔写真の代理採取を含みません。' : 'This comparison helps select a document route. It does not include visa issuance or providing another person’s fingerprints or facial capture.'}</p>
+    </section>
+    <RoutePanel title={ja ? '国別の手配ルート' : 'Country-specific routes'}>
+      <h3 className="font-bold text-secondary">{ja ? 'ドイツ：紙のDFA Authenticationが先' : 'Germany: physical DFA Authentication first'}</h3>
+      <p>{ja ? 'PSA書類の取得 → 紙のDFA Authentication Certificate → 予約したVFS Globalへ提出 → ドイツ大使館Legalization → 受領・国際配送、という流れです。まず提出先にLegalizationが必要か確認します。電子書類・e-Apostilleは、この大使館認証には使用できません。PSA書類は紙のDFA認証を準備したBasic Legalizationで進め、Advancedサービスの対象とはしません。詳細は既存のドイツ向け案内をご覧ください。' : 'Retrieve the PSA document, obtain a physical DFA Authentication Certificate, submit at VFS Global by appointment, then proceed to German Embassy legalization and onward delivery. First confirm that the receiving authority requires legalization. Electronic documents and e-Apostilles cannot be legalized by the Embassy. PSA documents follow Basic Legalization after physical DFA authentication; the Advanced service does not apply to PSA documents. See our Germany guide for the detailed document checklist.'}</p>
+      <h3 className="font-bold text-secondary">UAE: MoFA Attestation</h3>
+      <p>{ja ? 'VFSの公式案内では、フィリピンDFAによる事前認証 → UAE大使館の認証 → UAE MoFAの認証が示されています。書類区分と既存認証を確認し、MoFA申請とVFSの受付・配送条件に沿って手配します。センターでの代理提出・受領は近親者に限定されています。本人のアカウント操作や本人・親族の対応が必要な工程は、受注前に確認します。' : 'VFS publishes prior Philippine DFA authentication, UAE Embassy attestation and UAE MoFA attestation as the required stages. We review document eligibility and existing authentication, then coordinate with the MoFA application and permitted VFS intake or courier route. In-centre submission and collection by representatives are limited to immediate blood relatives. Any personal account steps or action by you or a qualifying relative are confirmed before we accept the case.'}</p>
+      <h3 className="font-bold text-secondary">{ja ? 'その他の国：受付サービスの確認から' : 'Other countries: verify the actual service'}</h3>
+      <p>{ja ? 'VFS拠点の有無だけでは対応可能としません。例えばイタリア向け公式ページはConformity（旧称Legalization）など特定のサービスを案内しており、全書類の大使館認証を意味しません。国別公式ページと大使館・提出先の条件を照合してから対応可否をご案内します。' : 'We do not infer coverage from the presence of a VFS centre. For example, the Italy page lists specific services including Conformity (formerly Legalization), which does not establish a general embassy-legalization route for every document. We compare the country service page with embassy and receiving-authority requirements before confirming support.'}</p>
+    </RoutePanel>
+    <RoutePanel title={ja ? 'Visa・Biometrics・Legalization・Attestationの違い' : 'Visa, biometrics, legalization and attestation'}>
       <dl className="space-y-4">
         {[
           ['Visa', ja ? '入国・滞在のための申請・審査です。認証された書類があっても、ビザが発給されるとは限りません。' : 'An application and decision about entry or stay. Authenticated supporting documents do not ensure a visa will be issued.'],
@@ -31,16 +80,9 @@ export default function VfsDocumentLegalization({ lang }: { lang: DocumentSuppor
           ['Attestation', ja ? 'UAE MoFA等が行う書類認証です。Legalizationと呼称が重なる場合もありますが、手順を他国からそのまま流用はできません。' : 'Document authentication such as the UAE MoFA service. Terminology may overlap with legalization, but one country’s procedure cannot be assumed to apply to another.'],
         ].map(([term, text]) => <div key={term}><dt className="font-bold text-secondary">{term}</dt><dd>{text}</dd></div>)}
       </dl>
-    </SupportSection>
-    <SupportSection title={ja ? '国別の手配ルート' : 'Country-specific routes'}>
-      <h3 className="font-bold text-secondary">{ja ? 'ドイツ：紙のDFA Authenticationが先' : 'Germany: physical DFA Authentication first'}</h3>
-      <p>{ja ? 'PSA書類の取得 → 紙のDFA Authentication Certificate → 予約したVFS Globalへ提出 → ドイツ大使館Legalization → 受領・国際配送、という流れです。まず提出先にLegalizationが必要か確認します。電子書類・e-Apostilleは、この大使館認証には使用できません。PSA書類は紙のDFA認証を準備したBasic Legalizationで進め、Advancedサービスの対象とはしません。詳細は既存のドイツ向け案内をご覧ください。' : 'Retrieve the PSA document, obtain a physical DFA Authentication Certificate, submit at VFS Global by appointment, then proceed to German Embassy legalization and onward delivery. First confirm that the receiving authority requires legalization. Electronic documents and e-Apostilles cannot be legalized by the Embassy. PSA documents follow Basic Legalization after physical DFA authentication; the Advanced service does not apply to PSA documents. See our Germany guide for the detailed document checklist.'}</p>
-      <h3 className="font-bold text-secondary">UAE: MoFA Attestation</h3>
-      <p>{ja ? 'VFSの公式案内では、フィリピンDFAによる事前認証 → UAE大使館の認証 → UAE MoFAの認証が示されています。書類区分と既存認証を確認し、MoFA申請とVFSの受付・配送条件に沿って手配します。センターでの代理提出・受領は近親者に限定されています。本人のアカウント操作や本人・親族の対応が必要な工程は、受注前に確認します。' : 'VFS publishes prior Philippine DFA authentication, UAE Embassy attestation and UAE MoFA attestation as the required stages. We review document eligibility and existing authentication, then coordinate with the MoFA application and permitted VFS intake or courier route. In-centre submission and collection by representatives are limited to immediate blood relatives. Any personal account steps or action by you or a qualifying relative are confirmed before we accept the case.'}</p>
-      <h3 className="font-bold text-secondary">{ja ? 'その他の国：受付サービスの確認から' : 'Other countries: verify the actual service'}</h3>
-      <p>{ja ? 'VFS拠点の有無だけでは対応可能としません。例えばイタリア向け公式ページはConformity（旧称Legalization）など特定のサービスを案内しており、全書類の大使館認証を意味しません。国別公式ページと大使館・提出先の条件を照合してから対応可否をご案内します。' : 'We do not infer coverage from the presence of a VFS centre. For example, the Italy page lists specific services including Conformity (formerly Legalization), which does not establish a general embassy-legalization route for every document. We compare the country service page with embassy and receiving-authority requirements before confirming support.'}</p>
-    </SupportSection>
-    <SupportSection title={ja ? 'IGRSの対応範囲と必要書類' : 'Our scope and what to prepare'}>
+    </RoutePanel>
+    <div id="vfs-services" className="scroll-mt-24">
+    <RoutePanel title={ja ? 'IGRSの対応範囲と必要書類' : 'Our scope and what to prepare'}>
       <p>{ja ? '対応範囲は、書類取得、適切な認証手配、委任状・ID確認、認められる場合の代理提出、受領、国際配送です。ビザ発給や生体認証の代理実施は約束しません。' : 'Our scope covers document retrieval, authentication coordination, authorization and ID review, submission where representation is permitted, collection or receipt, and international delivery. We do not promise visa issuance or proxy biometrics.'}</p>
       <ul className="list-disc pl-5 space-y-2">
         <li>{ja ? '提出先国・機関名、用途、公式チェックリストや依頼文' : 'Destination country, receiving authority, purpose and its written checklist or request'}</li>
@@ -48,29 +90,30 @@ export default function VfsDocumentLegalization({ lang }: { lang: DocumentSuppor
         <li>{ja ? '本人IDと、代理申請に適した署名済み委任状。署名照合に使えるIDを確認し、パスポートを一律必須とはしません。受付先が追加条件を指定する場合があります。' : 'Owner ID and a signed authorization suitable for the permitted representative route. We check ID suitable for signature verification; a passport is not universally mandatory. The receiving office may impose additional conditions.'}</li>
         <li>{ja ? '希望期限、配送先国・住所。原本の発送は要件確認後にご案内します。' : 'Deadline and delivery country/address. Send originals only after the requirements have been confirmed.'}</li>
       </ul>
-    </SupportSection>
-    <StepList heading={ja ? 'ご依頼の流れ' : 'How it works'} steps={ja ? [
-      { title: '提出条件を確認', description: '国・用途・書類・期限と、公式の受付サービスを確認します。' },
-      { title: '見積もりと対応範囲を合意', description: '書類取得、DFA、VFS・大使館、配送の費用と見込み期間を個別提示します。' },
-      { title: '委任状・IDと原本を準備', description: '代理提出の可否、署名照合、追加書類、予約や本人対応の要否を確認します。' },
-      { title: '認証の手配・提出', description: '認められた方法で提出し、追加照会があれば内容を確認します。最終判断は認証機関が行います。' },
-      { title: '受領・国際配送', description: '受領可能な方法を確認し、合意した配送先へ追跡付きで発送します。' },
-    ] : [
-      { title: 'Review the receiving requirements', description: 'Confirm the country, purpose, documents, deadline and official intake service.' },
-      { title: 'Agree the quotation and scope', description: 'Receive case-specific costs and estimates for retrieval, DFA, VFS/embassy stages and shipping.' },
-      { title: 'Prepare authorization, ID and originals', description: 'Check representation rules, signatures, additional evidence, appointments and any personal steps.' },
-      { title: 'Coordinate authentication and submission', description: 'Use the permitted route and address requests for further evidence. The authentication authority decides the outcome.' },
-      { title: 'Receive and ship internationally', description: 'Confirm the permitted collection or delivery method and arrange tracked onward shipping.' },
-    ]} />
-    <SupportSection title={ja ? '料金・納期' : 'Fees and turnaround'}><p>{ja ? '国別・案件別見積です。公費、VFS等のサービス料、取得・手配料、追加書類、配送を確認して提示します。全工程を一律料金・固定日数では案内しません。認証成功の保証はありません。' : 'Pricing and turnaround are quoted per country and case after checking official charges, VFS service fees, retrieval and coordination, extra documents and delivery. There is no universal package price or fixed end-to-end timeline, and no guarantee of successful authentication.'}</p></SupportSection>
+    </RoutePanel>
+    </div>
+    <section className="mb-12 bg-secondary px-6 py-8 text-white rounded-xl">
+      <h2 className="mb-6 text-2xl font-bold">{ja ? '見積もりから発送までの役割分担' : 'Who handles each stage?'}</h2>
+      <div className="grid gap-6 md:grid-cols-3">
+        {[
+          [ja ? '提出条件をそろえる' : 'Define the requirements', ja ? 'お客様から提出先の指示を共有いただき、IGRSが対象書類・必要認証・代理対応の可否を照合。費用と見込み期間を合意します。' : 'You share the receiving checklist. IGRS checks the document route and representation rules, then agrees costs and estimated timing with you.'],
+          [ja ? '原本・認証を手配する' : 'Prepare and submit', ja ? 'IGRSが取得、委任状・ID確認、予約と認証を手配。本人や親族の対応が必要な工程は事前に分担を決め、認められた方法で提出します。' : 'IGRS arranges retrieval, authorization and ID checks, appointments and authentication. Any steps for you or a qualifying relative are agreed before permitted submission.'],
+          [ja ? '審査結果を確認して届ける' : 'Review and deliver', ja ? '認証機関が審査を行い、追加資料があれば確認します。IGRSが認められた方法で受領し、合意した国外住所へ追跡付きで発送します。' : 'The authority reviews the application and may request more evidence. IGRS arranges permitted receipt and tracked shipping to the agreed overseas address.'],
+        ].map(([title, text]) => <div key={title} className="border-t border-white/30 pt-4"><h3 className="mb-3 font-bold text-primary">{title}</h3><p className="text-base leading-relaxed text-white/90">{text}</p></div>)}
+      </div>
+    </section>
+    <RoutePanel title={ja ? '料金・納期' : 'Fees and turnaround'}><p>{ja ? '国別・案件別見積です。公費、VFS等のサービス料、取得・手配料、追加書類、配送を確認して提示します。全工程を一律料金・固定日数では案内しません。認証成功の保証はありません。' : 'Pricing and turnaround are quoted per country and case after checking official charges, VFS service fees, retrieval and coordination, extra documents and delivery. There is no universal package price or fixed end-to-end timeline, and no guarantee of successful authentication.'}</p></RoutePanel>
     <FaqSection items={faqs} />
-    <CtaBox title={ja ? '提出先からの指示をお知らせください' : 'Send us the receiving authority’s instructions'} description={ja ? '国名、書類、用途、期限をお知らせください。受付条件と対応可能な範囲を確認し、個別にお見積もりします。' : 'Tell us the country, documents, purpose and deadline. We will check the available route and quote for the scope we can support.'} buttonText={ja ? '無料相談・見積もり' : 'Request a Free Quote'} href={`/${lang}/contact/`} />
+    <section id="vfs-quote" className="mb-12 flex flex-col gap-5 border-y-2 border-primary py-7 md:flex-row md:items-center md:justify-between scroll-mt-24">
+      <div className="min-w-0"><h2 className="text-xl font-bold text-secondary">{ja ? '必要な認証を一緒に確認します' : 'Let us check the requested authentication'}</h2><p className="mt-2 text-base leading-relaxed text-gray-700">{ja ? '国名・書類名・提出先の指示・期限をお知らせください。公費、手配料、配送と対応可能な範囲を確認して見積もります。' : 'Send the country, document, receiving instructions and deadline. We confirm official charges, coordination, delivery and the scope available for your case.'}</p></div>
+      <a href={`/${lang}/contact/`} className="shrink-0 rounded-lg bg-primary px-6 py-4 text-center text-base font-bold text-secondary focus-visible:outline focus-visible:outline-2">{ja ? '認証ルートを相談する' : 'Ask for a route review'}</a>
+    </section>
     <RelatedArticles heading={ja ? '関連サービス' : 'Related services'} items={[
       { href: '/en/germany/', title: ja ? 'ドイツ向け書類の詳細（英語）' : 'Documents for Germany', description: ja ? 'ドイツ固有の必要書類と手続き。' : 'Germany-specific document checklist and processing.' },
       { href: `/${lang}/blurred-psa-lcr-assistance/`, title: ja ? '不鮮明なPSA書類とLCR対応' : 'Unreadable PSA records and LCR assistance', description: ja ? '認証前に追加書類を求められた場合。' : 'Additional local records requested before authentication.' },
       { href: ja ? '/ja/psa-shussei-shomeisho/' : '/en/psa-birth-certificate/', title: ja ? 'PSA出生証明書の取得' : 'PSA Birth Certificate retrieval', description: ja ? '通常の証明書取得サービス。' : 'Standard certificate procurement.' },
     ]} />
-    <SupportSection title={ja ? '確認した公式情報' : 'Official references reviewed'}>
+    <RoutePanel title={ja ? '確認した公式情報' : 'Official references reviewed'}>
       <p>{ja ? '2026年12月4日確認。申請前に最新条件を再確認します。' : 'Reviewed 4 December 2026. We recheck current conditions before submission.'}</p>
       <ul className="list-disc pl-5 space-y-2">{[
         ['https://visa.vfsglobal.com/phl/en/deu/legalizations', 'VFS Global — Germany Legalization'],
@@ -79,6 +122,6 @@ export default function VfsDocumentLegalization({ lang }: { lang: DocumentSuppor
         ['https://services.vfsglobal.com/phl/en/atu/apply-attestation-new', 'VFS Global — UAE application and representation rules'],
         ['https://visa.vfsglobal.com/phl/en/ita/additional-services', 'VFS Global — Italy Additional Services'],
       ].map(([href, label]) => <li key={href}><a className="underline" href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>)}</ul>
-    </SupportSection>
+    </RoutePanel>
   </DocumentSupportLayout>;
 }
