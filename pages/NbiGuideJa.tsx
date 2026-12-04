@@ -216,6 +216,60 @@ export default function NbiGuideJa() {
         </div>
       </SectionDivider>
 
+      {/* 初回取得：送付前の事前照合と、eGovPHだけでは完結しないケース */}
+      <SectionDivider variant="beige">
+        <h2 className="text-base font-bold text-gray-900 mb-2">初回取得は、NBI本局へ送る前に当社で書類を照合します</h2>
+        <p className="text-sm text-gray-600 leading-relaxed mb-4">
+          初回取得で時間を失う原因の多くは、NBI本局に書類を送った後で不備が見つかり、出し直しになることです。
+          日本とフィリピンの間で書類が往復すると、その分だけ取得が遅れます。当社では、送付の前に次の点を確認します。
+        </p>
+        <div className="bg-white rounded-xl border border-gray-100 p-4">
+          <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
+            <li className="flex items-start gap-2">
+              <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+              <span><span className="font-medium text-gray-900">氏名の一致：</span>指紋カード（Form No.5）と委任状の氏名表記が、パスポートと同じかどうか。</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <CheckCircle className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+              <span><span className="font-medium text-gray-900">署名の一致：</span>指紋カードと委任状の署名が、パスポートの署名と一致しているかどうか。AIによる照合と担当者の確認を併用します。</span>
+            </li>
+          </ul>
+          <p className="text-sm text-gray-700 leading-relaxed mt-3">
+            不一致が見つかった場合は、NBIへ送る前にお知らせし、書き直しをお願いします。
+            確認が済んだ書類は、セブの当社拠点から当社が手配するルートでマニラのNBI本局に提出します。
+          </p>
+          <p className="text-xs text-gray-500 leading-relaxed mt-2">
+            ※この確認は出し直しの可能性を下げるためのもので、NBIの審査結果や同名者照合（HIT）の有無を保証するものではありません。
+          </p>
+        </div>
+
+        <h3 className="text-sm font-bold text-gray-900 mt-5 mb-2">eGovPHアプリだけでは完結しないケース</h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-3">
+          2026年10月23日から、条約加盟国向けのNBIクリアランスは、eGovPHアプリで電子版とe-Apostilleを取得できるようになりました。
+          提出先が電子版を受理し、更新として進められる方は、ご自身で完結できる場合があります。次のような場合は、フィリピン国内での対応が必要です。
+        </p>
+        <div className="bg-white rounded-xl border border-gray-100 p-4">
+          <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
+            <li className="flex items-start gap-2">
+              <Fingerprint className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
+              <span><span className="font-medium text-gray-900">初めて取得する方：</span>先にNBIへの指紋登録が必要で、海外からは指紋カード（Form No.5）をNBI本局へ提出します。</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <FileText className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
+              <span><span className="font-medium text-gray-900">紙の原本が必要な方：</span>eGovPHの受け取り方法は、NBI窓口での受け取りかフィリピン国内への配送で、海外の住所へ直接送る選択肢はありません（2026年12月時点・当社確認）。当社がフィリピン国内で受け取り、DHLで日本へ発送します。</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Globe className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
+              <span><span className="font-medium text-gray-900">条約非加盟国へ提出する方：</span>e-Apostilleではなく、紙の原本とDFAの認証が必要です。</span>
+            </li>
+            <li className="flex items-start gap-2">
+              <Smartphone className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
+              <span><span className="font-medium text-gray-900">登録・認証で止まった方：</span>海外の電話番号では、アプリの登録や認証が通らない場合があります。</span>
+            </li>
+          </ul>
+        </div>
+      </SectionDivider>
+
       {/* 当社でご案内しやすいケース（先出し） */}
       <SectionDivider variant="beige">
         <h2 className="text-base font-bold text-gray-900 mb-4">当社でご案内しやすいケース</h2>
