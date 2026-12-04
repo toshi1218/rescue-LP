@@ -62,6 +62,50 @@ const GOOGLEBOT_NOINDEX_PATHS = new Set<string>([
   '/en/italy/',
   '/en/cenomar-apostille/',
   '/en/netherlands/',
+  // 第2弾（2026-12-04 作成・ユーザー指示「15ページずつ」）。
+  // 選定基準: GSC 直近3か月（9/2〜12/1）の表示 0〜10・クリック 0、
+  // かつ hreflang の相手ページも表示ゼロ（または既に Google noindex）で、
+  // 言語ペアを丸ごと含められるもの。戻す場合はこのパスを消すだけ。
+  '/en/australia/',
+  '/ja/australia/',
+  '/en/canada/',
+  '/ja/canada/',
+  '/en/hong-kong/',
+  '/ja/us-visa-documents/',
+  '/ja/kokusai-kekkon-roadmap/',
+  '/ja/kekkaku-shomeisho/',
+  '/en/spouse-visa-document-checklist/',
+  '/ja/haigusha-visa-shorui/',
+  '/en/getting-married-in-philippines/',
+  '/ja/philippines-de-kekkon/',
+  '/en/cenomar-validity/',
+  '/ja/cenomar-koyukigen/',
+  '/en/cenomar-requirements-by-country/',
+  // 第2弾の追加分（2026-12-04・ユーザー承認「やって良し」）。基準は上と同じ。
+  // hreflang の相手に表示実績（3か月で11回以上）があるページは入れていない。
+  '/en/psa-late-registration/',
+  '/ja/psa-late-registration/',
+  // 現地レポート（/en/dfa-apostille-cebu-report/・/ja/dfa-apostille-genchi-report/）は
+  // 一次情報のため対象から外した（2026-12-04 ユーザー判断。同種の
+  // /en/psa-crs-cebu-report/ が ChatGPT 経由の着地1位）。
+  '/en/new-zealand/',
+  '/en/nbi-clearance-online/',
+  '/en/psa-online/',
+  '/en/philippine-statistics-authority/',
+  '/ja/e-apostille-fuka/',
+  '/ja/lto-koyo-kakunin/',
+  '/ja/psa-input-support/',
+  '/ja/cenomar-apostille/',
+  '/ja/business/gyoseishoshi/',
+  '/ja/business/kigyou/',
+  '/ja/business/menkyo-kirikae-kigyou/',
+  '/ja/business/menkyo-kirikae/',
+  '/ja/business/touroku-shien-kikan/',
+  // 国別テンプレートの残り（2026-12-04・ユーザー承認）。表示は 32 / 20 あるがクリック0、
+  // 同文率 32〜33% で第1弾と同水準。hreflang の相手なし。
+  // /en/qatar/（表示243・クリック3）と /en/germany/（新設・独自内容）は残す。
+  '/en/sweden/',
+  '/en/norway/',
 ]);
 
 type HreflangMode = 'none' | 'multi' | 'ko-only';
