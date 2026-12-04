@@ -315,6 +315,29 @@ SEO関連ファイル（`title`・`meta description`・hreflang・canonical・JS
 
 ---
 
+## 送料・価格の統一ルール（2026-12-04 ユーザー決定）
+
+上の「価格ブロックの書き方の型」にある「税込・送料込み」は**旧ルール**。今後は次のとおり。
+
+- **送料は別建て**。日本宛てDHL国際送料は**別途6,000円**。海外向けUSD料金は送料別で、送付先の国ごとに見積もり。
+- **サービス料金**: NBI初回 55,000円／PSAフルセット **50,000円**（e-Certificate・e-Apostille・SECPA紙原本）／EN PSA出生証明書 US$349 は変更しない。
+- **外免切替（LTO）は 49,500円 → 80,000円 に改定する（2026-12-04 ユーザー決定・未反映）**。title に金額が入っているためレベル3＋`prerender.ts` 変更。12/11 以降に単独PRで、約10ファイル（`LicenseConversionJa` `DriverRecordJa` `TokushoJa` `BusinessMenkyoKirikae*` `BusinessHomeJa` `BusinessKigyouJa` `llms.txt` `prerender.ts`）を同時に直す。
+- **新サービス「LTO記録確認」40,000円（税込）・1〜2週間**: PR #526（ドラフト）で `/ja/lto-menkyo-kiroku-kakunin/` を追加。EN版 `/en/lto-license-record-check/` も同PRに追加済み（US$255。1ドル=約157円換算）。外免切替の料金改定PRと同時に公開する。**記録が確認できた場合は確認料を外免切替の料金に充当する（ユーザー決定）**。
+- **外免切替のEN料金も US$330 → US$510 に改定**（80,000円相当）。料金改定PRで `LicenseConversionEn` `DriverRecordEn` `llms.txt` を直し、`/en/drivers-license-conversion/` から記録確認ページへの案内リンクを入れる。
+- NBI更新の「原本を日本へ郵送 +6,000円 → 45,800円」は既に送料込みの内訳なので、さらに送料を足さない。
+- 英語圏の価格は DAAP（1通 ₱3,000）に合わせない。進捗報告などの付加価値で差別化する。
+
+### 反映状況
+
+- **PR #525（ドラフト）で反映済み**: `/ja/nbi-clearance/` `/ja/gaimen-kirikae-guide/`（本文のみ） `/ja/driver-record/` `/ja/tokusho/` `/ja/business/touroku-shien-kikan/` `/en/psa-birth-certificate/` `public/llms.txt`
+- **12/11 以降に単独PR（構造ファイル・共通コンポーネント）**:
+  - `scripts/prerender.ts` 1188行目・1566行目と、対応する `useMeta()`（`LicenseConversionJa.tsx` `BusinessMenkyoKirikaeKigyouJa.tsx`）の description に残る「DHL送料込み」
+  - `components/Pricing.tsx` のフルセット注記
+- **PSAフルセットの表記統一（未着手・約17ページ）**: 現状「フルセット50,000円（DHL込み）」→「50,000円＋送料別途6,000円」。表示の多いページから**1回5〜8ページ**ずつ。
+  対象: `CenomarGuideJa` `PsaBirthCertJa` `PsaMarriageCertJa` `PsaCostJa` `CenomarApostilleJa` `ApostilleFeeJa` `DfaProcessingTimeJa` `SpouseVisaJa` `NaturalizationJa` `MarriageGuideJa` `PricingJa` `CenomarValidityJa`（55,000円表記）`BusinessHomeJa` `BusinessGyoseishoshiJa` ほか。
+  `CenomarGuideJa` と `PsaCostJa` は description にも価格があるため `prerender.ts` と同時に直す。
+- **要確認**: 「SECPA紙原本＋DHL（認証なし）40,000円」の段をどう書き換えるか（紙原本30,000円＋送料6,000円にするか）。各パック（国際結婚80,000円・帰化132,500円）の個別ページの「DHL込み」表記。
+
 ## Future Content Tasks (凍結明け以降)
 
 ### EN ページのコンテンツ日本語バイアス修正
