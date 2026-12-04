@@ -62,6 +62,25 @@ const GOOGLEBOT_NOINDEX_PATHS = new Set<string>([
   '/en/italy/',
   '/en/cenomar-apostille/',
   '/en/netherlands/',
+  // 第2弾（2026-12-04 作成・ユーザー指示「15ページずつ」）。
+  // 選定基準: GSC 直近3か月（9/2〜12/1）の表示 0〜10・クリック 0、
+  // かつ hreflang の相手ページも表示ゼロ（または既に Google noindex）で、
+  // 言語ペアを丸ごと含められるもの。戻す場合はこのパスを消すだけ。
+  '/en/australia/',
+  '/ja/australia/',
+  '/en/canada/',
+  '/ja/canada/',
+  '/en/hong-kong/',
+  '/ja/us-visa-documents/',
+  '/ja/kokusai-kekkon-roadmap/',
+  '/ja/kekkaku-shomeisho/',
+  '/en/spouse-visa-document-checklist/',
+  '/ja/haigusha-visa-shorui/',
+  '/en/getting-married-in-philippines/',
+  '/ja/philippines-de-kekkon/',
+  '/en/cenomar-validity/',
+  '/ja/cenomar-koyukigen/',
+  '/en/cenomar-requirements-by-country/',
 ]);
 
 type HreflangMode = 'none' | 'multi' | 'ko-only';
