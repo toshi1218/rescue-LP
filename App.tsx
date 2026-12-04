@@ -46,6 +46,8 @@ const PhilippineStatisticsAuthorityEn = lazy(() => import('./pages/PhilippineSta
 const PsaEcertificateAbroadEn = lazy(() => import('./pages/PsaEcertificateAbroadEn'));
 const PsaBirthCertEn = lazy(() => import('./pages/PsaBirthCertEn'));
 const PsaBirthCertJa = lazy(() => import('./pages/PsaBirthCertJa'));
+const VfsDocumentLegalization = lazy(() => import('./pages/VfsDocumentLegalization'));
+const BlurredPsaLcrAssistance = lazy(() => import('./pages/BlurredPsaLcrAssistance'));
 const NbiGuideEn = lazy(() => import('./pages/NbiGuideEn'));
 const NbiClearanceOnlineEn = lazy(() => import('./pages/NbiClearanceOnlineEn'));
 const NbiGuideJa = lazy(() => import('./pages/NbiGuideJa'));
@@ -235,6 +237,10 @@ export default function App() {
         <Route path="/en/philippine-statistics-authority" element={<Navigate to="/en/philippine-statistics-authority/" replace />} />
         <Route path="/en/philippine-statistics-authority/" element={<PhilippineStatisticsAuthorityEn />} />
         <Route path="/en/psa-birth-certificate" element={<Navigate to="/en/psa-birth-certificate/" replace />} />
+        <Route path="/en/vfs-document-legalization/" element={<VfsDocumentLegalization lang="en" />} />
+        <Route path="/ja/vfs-document-legalization/" element={<VfsDocumentLegalization lang="ja" />} />
+        <Route path="/en/blurred-psa-lcr-assistance/" element={<BlurredPsaLcrAssistance lang="en" />} />
+        <Route path="/ja/blurred-psa-lcr-assistance/" element={<BlurredPsaLcrAssistance lang="ja" />} />
         <Route path="/en/psa-birth-certificate/" element={<PsaBirthCertEn />} />
         <Route path="/ja/psa-shussei-shomeisho" element={<Navigate to="/ja/psa-shussei-shomeisho/" replace />} />
         <Route path="/ja/psa-shussei-shomeisho/" element={<PsaBirthCertJa />} />

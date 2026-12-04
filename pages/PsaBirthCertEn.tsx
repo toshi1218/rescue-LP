@@ -236,6 +236,8 @@ export default function PsaBirthCertEn() {
 
       <RelatedArticles
         items={[
+          { href: '/en/blurred-psa-lcr-assistance/', title: 'Blurred PSA Records — LCR Assistance', description: 'DFA requests for Form 1A and local record searches.' },
+          { href: '/en/vfs-document-legalization/', title: 'VFS Legalization & Attestation Support', description: 'Compare country routes and representative rules.' },
           { href: '/en/psa-late-registration/', title: 'PSA Record Missing or Error?', description: 'Late registration and correction — what to do when your PSA record has problems.' },
           { href: '/en/psa-birth-certificate-cost/', title: 'How Much Does a PSA Birth Certificate Cost?', description: 'Full cost breakdown including DFA Apostille and international shipping.' },
           { href: '/en/document-checklist-by-visa/', title: 'Document Checklist by Visa Type', description: 'Which documents you need for K-1, CR-1, Canada, Australia, UK, and Japan.' },
