@@ -21,6 +21,7 @@ import {
 } from '../lib/seoDate';
 import { COUNTRY_CONFIGS } from '../lib/countryConfig';
 import { enToJa } from '../lib/urlMap';
+import { documentSupportPages } from '../lib/documentSupportPages';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(__dirname, '..');
@@ -371,7 +372,27 @@ function buildHomeServiceJsonLd(route: RouteConfig): JsonLd {
   };
 }
 
+// These four routes share their page descriptions with the client layout.
+// Existing route metadata and country pages remain unchanged.
+const documentSupportRoutes: RouteConfig[] = Object.values(documentSupportPages).flatMap((translations) =>
+  (['en', 'ja'] as const).map((lang) => {
+    const page = translations[lang];
+    return {
+      path: page.path,
+      outFile: path.join(projectRoot, 'dist', page.path, 'index.html'),
+      title: `${page.label}${lang === 'ja' ? '｜フィリピン書類取得代行センター' : ' | Philippine Document Service'}`,
+      description: page.description,
+      canonical: `${BASE}${page.path}`,
+      lang,
+      enCanonical: `${BASE}${translations.en.path}`,
+      jaCanonical: `${BASE}${translations.ja.path}`,
+      datePublished: '2026-12-04', dateModified: '2026-12-04', lastmod: '2026-12-04',
+    };
+  }),
+);
+
 const routes: RouteConfig[] = [
+  ...documentSupportRoutes,
   /* ── EN canonical routes (/en/*) ─────────────────────── */
   {
     path: '/en/',

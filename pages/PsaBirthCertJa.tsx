@@ -301,6 +301,8 @@ export default function PsaBirthCertJa() {
       />
       <RelatedArticles
         items={[
+          { href: '/ja/blurred-psa-lcr-assistance/', title: 'PSA書類が不鮮明な場合のLCR取得代行', description: 'DFA不備通知、Form 1A、登録地の記録調査。' },
+          { href: '/ja/vfs-document-legalization/', title: 'VFS・大使館認証代行', description: '国別の認証ルートと代理提出条件を確認。' },
           { href: '/ja/psa-late-registration/', title: 'PSA記録エラー対応', description: '記録がない・名前が違うときの整理に役立ちます。' },
           { href: '/ja/psa-shussei-cost/', title: 'PSA出生証明書の料金', description: '費用の目安と内訳を確認できます。' },
           { href: '/ja/cenomar-vs-marriage-certificate/', title: 'CENOMARと婚姻証明書の違い', description: '婚姻関連の書類を取り違えないための確認ページです。' },
