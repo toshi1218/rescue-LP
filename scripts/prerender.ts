@@ -81,6 +81,25 @@ const GOOGLEBOT_NOINDEX_PATHS = new Set<string>([
   '/en/cenomar-validity/',
   '/ja/cenomar-koyukigen/',
   '/en/cenomar-requirements-by-country/',
+  // 第2弾の追加分（2026-12-04・ユーザー承認「やって良し」）。基準は上と同じ。
+  // hreflang の相手に表示実績（3か月で11回以上）があるページは入れていない。
+  '/en/psa-late-registration/',
+  '/ja/psa-late-registration/',
+  '/en/dfa-apostille-cebu-report/',
+  '/ja/dfa-apostille-genchi-report/',
+  '/en/new-zealand/',
+  '/en/nbi-clearance-online/',
+  '/en/psa-online/',
+  '/en/philippine-statistics-authority/',
+  '/ja/e-apostille-fuka/',
+  '/ja/lto-koyo-kakunin/',
+  '/ja/psa-input-support/',
+  '/ja/cenomar-apostille/',
+  '/ja/business/gyoseishoshi/',
+  '/ja/business/kigyou/',
+  '/ja/business/menkyo-kirikae-kigyou/',
+  '/ja/business/menkyo-kirikae/',
+  '/ja/business/touroku-shien-kikan/',
 ]);
 
 type HreflangMode = 'none' | 'multi' | 'ko-only';
