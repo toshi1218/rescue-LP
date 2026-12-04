@@ -320,7 +320,9 @@ SEO関連ファイル（`title`・`meta description`・hreflang・canonical・JS
 上の「価格ブロックの書き方の型」にある「税込・送料込み」は**旧ルール**。今後は次のとおり。
 
 - **送料は別建て**。日本宛てDHL国際送料は**別途6,000円**。海外向けUSD料金は送料別で、送付先の国ごとに見積もり。
-- **サービス料金は変更しない**: NBI初回 55,000円／外免切替（LTO）49,500円／PSAフルセット **50,000円**（e-Certificate・e-Apostille・SECPA紙原本）／EN PSA出生証明書 US$349。
+- **サービス料金**: NBI初回 55,000円／PSAフルセット **50,000円**（e-Certificate・e-Apostille・SECPA紙原本）／EN PSA出生証明書 US$349 は変更しない。
+- **外免切替（LTO）は 49,500円 → 80,000円 に改定する（2026-12-04 ユーザー決定・未反映）**。title に金額が入っているためレベル3＋`prerender.ts` 変更。12/11 以降に単独PRで、約10ファイル（`LicenseConversionJa` `DriverRecordJa` `TokushoJa` `BusinessMenkyoKirikae*` `BusinessHomeJa` `BusinessKigyouJa` `llms.txt` `prerender.ts`）を同時に直す。
+- **新サービス「LTO記録確認」40,000円（税込）・1〜2週間**: PR #526（ドラフト）で `/ja/lto-menkyo-kiroku-kakunin/` を追加。外免切替の料金改定PRと同時に公開する。EN版はUSD料金の決定後。「記録があれば確認料を外免切替に充当」は要確認。
 - NBI更新の「原本を日本へ郵送 +6,000円 → 45,800円」は既に送料込みの内訳なので、さらに送料を足さない。
 - 英語圏の価格は DAAP（1通 ₱3,000）に合わせない。進捗報告などの付加価値で差別化する。
 
