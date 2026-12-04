@@ -100,6 +100,11 @@ const GOOGLEBOT_NOINDEX_PATHS = new Set<string>([
   '/ja/business/menkyo-kirikae-kigyou/',
   '/ja/business/menkyo-kirikae/',
   '/ja/business/touroku-shien-kikan/',
+  // 国別テンプレートの残り（2026-12-04・ユーザー承認）。表示は 32 / 20 あるがクリック0、
+  // 同文率 32〜33% で第1弾と同水準。hreflang の相手なし。
+  // /en/qatar/（表示243・クリック3）と /en/germany/（新設・独自内容）は残す。
+  '/en/sweden/',
+  '/en/norway/',
 ]);
 
 type HreflangMode = 'none' | 'multi' | 'ko-only';
