@@ -688,9 +688,15 @@ npm run build    # runs lint-seo.sh → vite build → prerender.ts
   公開時の7ページ: `/`（トップ）／`/marriage-documents/`（フィリピン人と結婚するための書類）／`/apostille-or-embassy/`（アポスティーユか大使館認証か。
   国ごとの違いは1ページの表にまとめる）／`/civil-registry-copy/`（市町村の民事登録所＝LCR の写し、記録に問題があるとき）／
   `/after-the-wedding/`（PSA 婚姻証明書と結婚後の書類）／`/prices/`（料金と納期）／`/about/`（運営者・進め方・問い合わせ）。
+  ユーザー指示で公開時に足す8ページ目: `/vfs-document-authentication/`（VFS Global 経由の認証。ドイツの実例を軸に、IGRS の文章は使わず書き下ろす）。
+  大使館認証は `/apostille-or-embassy/` とトップ・料金表に明記する。
   実例ができてから足す5ページ: `/cenomar-from-abroad/`／`/nbi-clearance-from-abroad/`／`/receive-and-forward/`／`/prc-documents/`／`/cases/`（実例集。1ページに足していく）。
   作らないページ: 国別・都市別、料金調べ向け（how much is PSA）、PSA Serbilis・Helpline の解説。
-- **未決定**: ドメイン、写真を載せるか、登録番号・住所・連絡先、実務の分担。
+- **競合と料金の位置（2026-12-06 調べ）**: 公式は PSA Serbilis が海外配送に対応（証明書は数ドル〜20ドル＋DHL 別払い）、
+  DFA のオンライン申請は PSA＋アポスティーユで 500〜750 ペソ（国内配達）。競合「Process First」は料金非公開・3〜5週間・前払いなし（書類ができてから請求）・
+  WhatsApp 窓口・登録番号や口コミなし。T & D WS が値段で勝てるのは LCR 現地取得（他社 US$350＋DHL 約100）。PSA 原本だけの US$200 は公式と比べると弱い。
+  受注に効くのは値下げではなく、支払い条件（半額前払い・残りは書類の写真確認後）、支払い方法の明記、実物の写真、登録番号、実例1件。
+- **未決定**: ドメイン、写真を載せるか、登録番号・住所・連絡先、支払い条件と支払い方法、実務の分担。
 
 ---
 
