@@ -672,6 +672,13 @@ npm run build    # runs lint-seo.sh → vite build → prerender.ts
   料金調べと指名検索は客にならない。新サイトは、依頼先を探す語・アポスティーユ・結婚証明書・海外からの CENOMAR・NBI のうち、
   IGRS が20位より下にいる語を狙う。トップの「止まった申請」区画は「海外へ届かないとき」の1項目に縮め、支払い代行は料金表の行だけ残す。
   表示回数は IGRS が出た回数であり、市場全体の検索数ではない。
+- **AI・検索向けの裏側の設定（2026-12-06 作成・見本の段階）**: `robots.txt`（全クローラー許可。OAI-SearchBot・ChatGPT-User・GPTBot・
+  ClaudeBot・Claude-SearchBot・PerplexityBot・Google-Extended などを明記）、`sitemap.xml`、`llms.txt`（事業・料金・進め方の平文の要約）、
+  トップの `<head>` に canonical・OGP・JSON-LD（WebSite／ProfessionalService＋料金の OfferCatalog／WebPage／BreadcrumbList／FAQPage）。
+  JSON-LD に評価（aggregateRating）や口コミは入れない。FAQPage は、ページに見える「Questions people ask first」と同じ文にする。
+  hreflang は英語のみのため不要。ドメインは `__DOMAIN__` の仮置きで、決まったら `set-domain.sh` で一括置換する。
+  下層ページを作るときは、各ページにパンくず（BreadcrumbList）と、そのページだけの JSON-LD を入れる。
+  Cloudflare に置く場合は「AI ボットをブロック」の設定を必ずオフにする。
 - **未決定**: ドメイン、写真を載せるか、登録番号・住所・連絡先、実務の分担。
 
 ---
