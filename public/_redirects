@@ -219,3 +219,9 @@
 
 # All public routes are prerendered. Do not add a wildcard SPA fallback here:
 # it turns unknown pages and missing images into indexable HTTP 200 soft-404s.
+
+# Document-support service URL normalization
+/en/vfs-document-legalization /en/vfs-document-legalization/ 301
+/en/blurred-psa-lcr-assistance /en/blurred-psa-lcr-assistance/ 301
+/ja/vfs-document-legalization /ja/vfs-document-legalization/ 301
+/ja/blurred-psa-lcr-assistance /ja/blurred-psa-lcr-assistance/ 301

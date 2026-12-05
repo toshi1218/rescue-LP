@@ -163,6 +163,8 @@ export default function GermanyDocsEn() {
 
       <RelatedArticles
         items={[
+          { href: '/en/blurred-psa-lcr-assistance/', title: 'Blurred PSA Records — LCR Assistance', description: 'DFA requests for Form 1A and local record searches.' },
+          { href: '/en/vfs-document-legalization/', title: 'VFS Legalization & Attestation Support', description: 'Compare country routes and representative rules.' },
           { href: '/en/cenomar/', title: 'CENOMAR Retrieval Service' },
           { href: '/en/apostille/', title: 'DFA Authentication Routes' },
           { href: '/en/cenomar-requirements-by-country/', title: 'CENOMAR Requirements by Country' },

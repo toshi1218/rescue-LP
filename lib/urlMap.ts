@@ -5,6 +5,8 @@ export const enToJa: Record<string, string> = {
   '/en/cenomar': '/ja/cenomar',
   '/en/cenomar-apostille': '/ja/cenomar-apostille',
   '/en/cenomar-validity': '/ja/cenomar-koyukigen',
+  '/en/vfs-document-legalization': '/ja/vfs-document-legalization',
+  '/en/blurred-psa-lcr-assistance': '/ja/blurred-psa-lcr-assistance',
   '/en/psa-birth-certificate': '/ja/psa-shussei-shomeisho',
   '/en/nbi-clearance': '/ja/nbi-clearance',
   '/en/nbi-hit': '/ja/nbi-hit',
