@@ -679,6 +679,14 @@ npm run build    # runs lint-seo.sh → vite build → prerender.ts
   hreflang は英語のみのため不要。ドメインは `__DOMAIN__` の仮置きで、決まったら `set-domain.sh` で一括置換する。
   下層ページを作るときは、各ページにパンくず（BreadcrumbList）と、そのページだけの JSON-LD を入れる。
   Cloudflare に置く場合は「AI ボットをブロック」の設定を必ずオフにする。
+- **納期（2026-12-06 ユーザー決定）**: IGRS の英語ページと同じにする。PSA・CENOMAR・NBI・結婚セットは「約4〜6週間（入金から配達まで）」、
+  LCR 現地取得は「通常2〜3週間」。受け取り・転送と支払い代行は IGRS に表記がないため書かない。
+- **作るページの一覧（2026-12-06 提案・ユーザー確認待ち）**:
+  公開時の7ページ: `/`（トップ）／`/marriage-documents/`（フィリピン人と結婚するための書類）／`/apostille-or-embassy/`（アポスティーユか大使館認証か。
+  国ごとの違いは1ページの表にまとめる）／`/civil-registry-copy/`（市町村の民事登録所＝LCR の写し、記録に問題があるとき）／
+  `/after-the-wedding/`（PSA 婚姻証明書と結婚後の書類）／`/prices/`（料金と納期）／`/about/`（運営者・進め方・問い合わせ）。
+  実例ができてから足す5ページ: `/cenomar-from-abroad/`／`/nbi-clearance-from-abroad/`／`/receive-and-forward/`／`/prc-documents/`／`/cases/`（実例集。1ページに足していく）。
+  作らないページ: 国別・都市別、料金調べ向け（how much is PSA）、PSA Serbilis・Helpline の解説。
 - **未決定**: ドメイン、写真を載せるか、登録番号・住所・連絡先、実務の分担。
 
 ---
