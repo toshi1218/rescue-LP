@@ -154,9 +154,10 @@ export default function PricingJa() {
         <p className="mb-3 text-sm leading-relaxed text-gray-700">
           訂正手続きが済んでいても、PSA側の訂正証明書や関連書類が不鮮明で、訂正後の証明書を取得できないことがあります。必要に応じて登録地の地方民事登録局（LCR）への現地訪問を手配し、原本に基づく鮮明な認証謄本を取得します。LCRからPSAへの正式送付（Endorsement）が必要な場合は、LCRと調整し、PSAへの反映確認から訂正後の証明書の再取得まで支援します。
         </p>
-        <p className="text-lg font-bold text-secondary">1件 ¥100,000〜・目安2〜3か月</p>
+        <p className="text-lg font-bold text-secondary">1件 ¥80,000〜・目安2〜3か月</p>
         <p className="mb-3 mt-1 text-sm text-gray-600">登録地と書類の状況を確認し、対応範囲・費用・納期をお見積もりします。</p>
         <p className="mb-4 text-xs text-gray-600"><a href="https://psa.gov.ph/civilregistration/problems-and-solutions/blurred" target="_blank" rel="noopener noreferrer" className="underline">PSA公式案内（不鮮明な記録）</a></p>
+        <p className="mb-4 text-sm text-gray-700">市役所・町役場の写しだけが必要な場合は <a href="/ja/lcr-shorui-shutoku/" className="font-bold text-secondary underline underline-offset-2">LCR書類の現地取得（60,000円〜）</a></p>
         <a href="#contact" className="inline-flex items-center justify-center rounded-xl bg-secondary px-5 py-3 text-sm font-bold text-white hover:bg-secondary-light">PSAの再発行について相談する</a>
       </section>
 

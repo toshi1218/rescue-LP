@@ -97,7 +97,7 @@ export default function HomeEn() {
               <a href="/en/apostille/#vfs-document-authentication" className="ml-1 font-bold text-secondary underline underline-offset-2">See procedures for the three destinations</a>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-gray-700">
-              <strong>Unreadable PSA correction documents.</strong> We can retrieve records from the local civil registrar and coordinate endorsement to PSA and reissuance when needed. From JPY 100,000 per case, with an estimated timeline of 2–3 months.
+              <strong>Unreadable PSA correction documents.</strong> We can retrieve records from the local civil registrar and coordinate endorsement to PSA and reissuance when needed. From JPY 80,000 per case, with an estimated timeline of 2–3 months.
               <a href="/en/pricing/#psa-lcr-endorsement" className="ml-1 font-bold text-secondary underline underline-offset-2">See LCR and PSA reissuance support</a>
             </p>
             <p className="mt-2 text-xs text-gray-500">Free quote · Reply within one business day. Tell us the receiving authority even if you are unsure whether an electronic or physical document is required.</p>

@@ -200,7 +200,7 @@ export default function HomeJa() {
               <a href="/ja/apostille/#vfs-document-authentication" className="ml-1 font-bold text-secondary underline underline-offset-2">3か国の手続きを見る</a>
             </p>
             <p className="mt-3 text-sm text-gray-700 leading-relaxed">
-              <strong>PSAの訂正書類が不鮮明な場合。</strong> 登録地のLCRでの書類取得から、必要に応じたPSAへの再提出と再発行の手配まで対応します。1件10万円から、目安2〜3か月です。
+              <strong>PSAの訂正書類が不鮮明な場合。</strong> 登録地のLCRでの書類取得から、必要に応じたPSAへの再提出と再発行の手配まで対応します。1件8万円から、目安2〜3か月です。
               <a href="/ja/ryokin/#psa-lcr-endorsement" className="ml-1 font-bold text-secondary underline underline-offset-2">LCR・PSA再発行サポートを見る</a>
             </p>
             <p className="mt-4 mb-4 text-xs text-gray-500 leading-relaxed">
