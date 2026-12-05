@@ -65,7 +65,7 @@ export default function DriverRecordJa() {
               name: '料金はいくらですか？',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: '通常案件は、LTO Certification・License Historyの取得、DFAアポスティーユ、DHL国際送料を含めて49,500円（税込）です。記録不一致、Official Receiptの探索・再発行、追加書類が必要な場合は、着手前に別途お見積もりします。',
+                text: '通常案件は、LTO Certification・License Historyの取得とDFAアポスティーユを含めて49,500円（税込）です。日本宛てDHL国際送料は別途6,000円です。記録不一致、Official Receiptの探索・再発行、追加書類が必要な場合は、着手前に別途お見積もりします。',
               },
             },
             {
@@ -238,7 +238,7 @@ export default function DriverRecordJa() {
       <FaqSection
         items={[
           { q: '外免切替に必要な書類は何ですか？', a: '一般的にLTO運転経歴証明書（DFAアポスティーユ付き）・公式レシートが必要です。都道府県によって追加書類が必要な場合もあります。無料相談で確認します。' },
-          { q: '料金はいくらですか？', a: '通常案件は、LTO Certification・License Historyの取得、DFAアポスティーユ、DHL国際送料を含めて49,500円（税込）です。記録不一致、Official Receiptの探索・再発行、追加書類が必要な場合は、着手前に別途お見積もりします。' },
+          { q: '料金はいくらですか？', a: '通常案件は、LTO Certification・License Historyの取得とDFAアポスティーユを含めて49,500円（税込）です。日本宛てDHL国際送料は別途6,000円です。記録不一致、Official Receiptの探索・再発行、追加書類が必要な場合は、着手前に別途お見積もりします。' },
           { q: '複数名分まとめて依頼できますか？', a: 'はい、可能です。人数と状況をお知らせいただければ、まとめて手配します。' },
           { q: '都道府県ごとに必要書類が異なると聞きましたが、確認してもらえますか？', a: 'はい。都道府県の運転免許センターによって求める書類や書式が異なります。無料相談で提出先の都道府県をお知らせいただければ、その要件に合わせた書類を手配します。' },
         ]}
