@@ -174,9 +174,10 @@ export default function PricingEn() {
         <p className="mb-3 text-sm leading-relaxed text-gray-700">
           If a correction has been completed and PSA cannot issue the corrected certificate because the correction paperwork on file is unreadable, we can obtain clear certified copies from the Local Civil Registrar (LCR) where the record was registered, including arranging a local visit when needed. If PSA requires a formal endorsement, we coordinate with the registrar, follow up on the update, and help obtain the corrected certificate.
         </p>
-        <p className="text-lg font-bold text-secondary">From JPY 100,000 per case · Estimated 2–3 months</p>
+        <p className="text-lg font-bold text-secondary">From JPY 80,000 per case · Estimated 2–3 months</p>
         <p className="mb-3 mt-1 text-sm text-gray-600">We confirm the scope, price, and timing after checking the registry office and the status of your documents.</p>
         <p className="mb-4 text-xs text-gray-600"><a href="https://psa.gov.ph/civilregistration/problems-and-solutions/blurred" target="_blank" rel="noopener noreferrer" className="underline">PSA guidance on blurred records</a></p>
+        <p className="mb-4 text-sm text-gray-700">Only need a copy from the city or municipal registrar? <a href="/en/lcr-document-retrieval/" className="font-bold text-secondary underline underline-offset-2">LCR document retrieval, from US$399</a></p>
         <a href="#contact" className="inline-flex items-center justify-center rounded-xl bg-secondary px-5 py-3 text-sm font-bold text-white hover:bg-secondary-light">Ask about PSA reissuance</a>
       </section>
 
