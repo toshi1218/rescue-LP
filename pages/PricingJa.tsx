@@ -32,7 +32,7 @@ export default function PricingJa() {
     >
       <HeroBanner
         title="料金"
-        subtitle="PSA電子版のみ¥30,000、紙原本¥40,000、e-Apostille付き電子版¥40,000、フルセット¥50,000。紙原本のDHL国際送料は別途お見積もりします。"
+        subtitle="PSA電子版のみ¥30,000、紙原本¥40,000、e-Apostille付き電子版¥40,000、フルセット¥60,000。NBI初回取得・LTO書類取得も標準¥60,000。追加手続き・海外送料は条件によりお見積もりします。"
         badges={['オンライン申請代行から対応', '無料お見積もり', '追加費用の後出しなし']}
         ctaText="無料でお見積もり"
         ctaHref="#contact"
