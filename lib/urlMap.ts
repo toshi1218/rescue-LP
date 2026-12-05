@@ -17,6 +17,7 @@ export const enToJa: Record<string, string> = {
   '/en/naturalization-guide': '/ja/kika-shinsei-guide',
   '/en/prc-professional-documents': '/ja/prc-apostille',
   '/en/lcr-document-retrieval': '/ja/lcr-shorui-shutoku',
+  '/en/lto-license-record-check': '/ja/lto-menkyo-kiroku-kakunin',
   '/en/guides': '/ja/guides',
   '/en/psa-birth-certificate-cost': '/ja/psa-shussei-cost',
   '/en/apostille-fee': '/ja/apostille-ryokin',
