@@ -728,6 +728,10 @@ npm run build    # runs lint-seo.sh → vite build → prerender.ts
 - **使い勝手の手直し（2026-12-06 ユーザー指示）**: スマホの上部にハンバーガーメニュー（全8ページへのリンク。JavaScript なしでも開く）／
   スクロールすると出る「一番上へ戻る」ボタン／問い合わせ欄に、書類名を押すと最初の一文が入った状態で WhatsApp が開くボタン6つ／
   下層ページの末尾に「Read next」で次のページへのリンク／キーボード用の「本文へ移動」リンク、ブラウザの帯の色、タブのアイコン。
+- **メニューの名前は書類名にする（2026-12-06 ユーザー指摘）**: 客は書類名で探す（Search Console の検索語も書類名）。メニューと下のリンク一覧を、
+  場面の名前（Marriage documents など）から書類名に変えた: CENOMAR, PSA birth certificate, NBI／PSA marriage certificate／
+  Apostille or embassy attestation／Civil registry (LCR) copy／VFS Global／Prices／About／Home。各項目の下に場面の一言を小さく添える。
+  残る課題: NBI だけ・CENOMAR だけを探す人の専用ページが無い（今は結婚書類のページの中）。書類ごとのページは、型の使い回しにならない中身が書ける順に足す。
 - **見本の公開状態（2026-12-06）**: ユーザーが見本（claude.ai の artifact）を「リンクを知っている人は誰でも見られる」設定にした。本番サイトではなく、検索には出ない。
 - **未決定**: ドメイン、写真を載せるか、登録番号・住所・Messenger のリンク、取得できなかった場合の返金の扱い、実務の分担。
 
