@@ -107,7 +107,7 @@ export default function LcrDocumentRetrievalEn() {
         <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
           <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>PSA issued a Negative Certification: it has no copy of the record</span></li>
           <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>The PSA copy is blurred or has entries that cannot be read</span></li>
-          <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>An embassy, consulate or visa centre asks for the LCR copy in addition to the PSA certificate</span></li>
+          <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>DFA, an embassy, a consulate or a visa centre asks for the LCR copy in addition to the PSA certificate</span></li>
           <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>The record is old, was registered late, or was never forwarded to PSA</span></li>
         </ul>
         <p className="text-sm text-gray-600 leading-relaxed mt-3">
@@ -129,7 +129,7 @@ export default function LcrDocumentRetrievalEn() {
           </div>
           <div className="rounded-xl bg-white border border-gray-100 p-4">
             <p className="font-bold text-gray-900 mb-1">A birth record for embassy legalization</p>
-            <p>For a marriage in Europe, the documents go through DFA authentication and embassy legalization. The birth record could not be obtained from PSA, so the copy has to come from the municipal civil registrar in Mindanao where the birth was registered.</p>
+            <p>For a marriage in Europe, the documents go through DFA authentication and embassy legalization. When the PSA birth certificate was submitted for authentication, DFA asked for an additional supporting document: Form 1A from the municipal civil registrar in Mindanao where the birth was registered.</p>
           </div>
         </div>
         <p className="text-xs text-gray-500 mt-3">Names, dates and other identifying details are omitted.</p>

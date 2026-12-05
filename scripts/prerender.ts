@@ -1256,6 +1256,8 @@ const routes: RouteConfig[] = [
     ogType: 'article',
     datePublished: '2026-12-06',
     dateModified: '2026-12-06',
+  },
+  {
     path: '/en/lto-license-record-check/',
     outFile: path.join(projectRoot, 'dist', 'en', 'lto-license-record-check', 'index.html'),
     title: 'LTO License Record Check Before You Convert Abroad | IGRS',

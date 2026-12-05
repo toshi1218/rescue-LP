@@ -107,7 +107,7 @@ export default function LcrDocumentRetrievalJa() {
         <ul className="space-y-2 text-sm text-gray-700 leading-relaxed">
           <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>PSAから「記録なし」の証明（Negative Certification）が出た</span></li>
           <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>PSAの写しがかすれていて、記載が読めない</span></li>
-          <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>大使館・領事館・ビザセンターから、PSAの証明書に加えてLCRの写しを求められた</span></li>
+          <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>DFA・大使館・領事館・ビザセンターから、PSAの証明書に加えてLCRの写しを求められた</span></li>
           <li className="flex items-start gap-2"><AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" /><span>古い記録、遅延登録の記録、PSAへ送られていない記録である</span></li>
         </ul>
         <p className="text-sm text-gray-600 leading-relaxed mt-3">
@@ -129,7 +129,7 @@ export default function LcrDocumentRetrievalJa() {
           </div>
           <div className="rounded-xl bg-white border border-gray-100 p-4">
             <p className="font-bold text-gray-900 mb-1">大使館認証に出す出生記録</p>
-            <p>ヨーロッパでの婚姻手続きのため、書類をDFA認証と大使館認証に通す案件です。出生記録がPSAから取得できず、登録地であるミンダナオの町の民事登録局から写しを取る必要があります。</p>
+            <p>ヨーロッパでの婚姻手続きのため、書類をDFA認証と大使館認証に通す案件です。PSAの出生証明書を認証に出したところ、DFAから補足書類として、登録地であるミンダナオの町の民事登録局が発行するForm 1Aを求められました。</p>
           </div>
         </div>
         <p className="text-xs text-gray-500 mt-3">個人が特定されないよう、氏名・日付などは省いています。</p>
