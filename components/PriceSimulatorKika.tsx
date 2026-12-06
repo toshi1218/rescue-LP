@@ -5,22 +5,22 @@ import { Calculator, Info } from 'lucide-react';
 /**
  * 帰化書類パックの総額シミュレーター（JA・自己完結）
  *
- * 価格モデル（税込・e-Apostille・PSA紙原本・DHL配送込み）:
- *  - 書類1通のみ  : 50,000円
- *  - 書類2通セット: 80,000円
- *  - 書類3〜5通   : 132,500円
+ * 価格モデル（税込・e-Apostille・PSA紙原本込み。DHL国際送料は別途、日本宛て6,000円）:
+ *  - 書類1通のみ  : 60,000円
+ *  - 書類2通セット: 90,000円
+ *  - 書類3〜5通   : 140,000円
  *  - 6通目以降    : ＋26,500円/通（税込）
- *  例）家族6通 = 132,500 + 26,500 = 159,000円
+ *  例）家族6通 = 140,000 + 26,500 = 166,500円（2026-12-18 改定）
  *
  * 「132,500円 × 通数」という誤読（Arai様の失注寸前事例）を、通数を選ぶと
  * 総額が即出る形で解消する。爆発半径＝このコンポーネントを import する
  * ページのみ（共通コンポーネント・構造ファイルには非該当）。
  */
 
-const SINGLE_FROM = 50000; // 単品（税込・DHL込み）
-const TWO_DOCUMENTS = 80000; // 2通セット（税込・DHL込み）
-const PACK_UP_TO_5 = 132500; // 3〜5通定額（税込・DHL込み）
-const ADD_PER_COPY = 26500; // 6通目以降 追加1通（税込・込み）
+const SINGLE_FROM = 60000; // 単品（税込・DHL別）
+const TWO_DOCUMENTS = 90000; // 2通セット（税込・DHL別）
+const PACK_UP_TO_5 = 140000; // 3〜5通定額（税込・DHL別）
+const ADD_PER_COPY = 26500; // 6通目以降 追加1通（税込）
 const PACK_INCLUDED = 5;
 
 const yen = (n: number) => '¥' + n.toLocaleString('ja-JP');
@@ -48,8 +48,8 @@ export default function PriceSimulatorKika() {
 
       <div className="p-5">
         <p className="text-sm text-gray-600 mb-3">
-          必要な書類の<strong>通数を選ぶ</strong>と、アポスティーユ・DHL国際配送まで含んだ
-          <strong>総額の目安</strong>がすぐ出ます。
+          必要な書類の<strong>通数を選ぶ</strong>と、アポスティーユまで含んだ
+          <strong>総額の目安</strong>がすぐ出ます。DHL国際送料は別途です（日本宛て6,000円）。
         </p>
 
         {/* 通数セレクタ */}
@@ -89,7 +89,7 @@ export default function PriceSimulatorKika() {
                 {yen(SINGLE_FROM)}
               </p>
               <p className="text-xs text-gray-500 mt-1">
-                e-Certificate・e-Apostille・SECPA紙原本・DHL国際送料込み（税込）。
+                e-Certificate・e-Apostille・SECPA紙原本込み（税込）。DHL国際送料は別途です。
               </p>
               <p className="text-xs text-gray-600 mt-2 bg-white rounded-lg px-3 py-2 border border-gray-100">
                 2通セットは<strong>{yen(TWO_DOCUMENTS)}</strong>です（1通あたり{yen(TWO_DOCUMENTS / 2)}）。
@@ -99,7 +99,7 @@ export default function PriceSimulatorKika() {
             <>
               <p className="text-sm text-gray-600 mb-1">
                 書類{count}
-                {count === 8 ? '通以上' : '通'}の目安（アポスティーユ・DHL配送込み・税込）
+                {count === 8 ? '通以上' : '通'}の目安（アポスティーユ込み・税込・DHL国際送料別）
               </p>
               <p className="text-3xl font-extrabold text-primary">
                 {yen(packTotal)}
@@ -118,10 +118,10 @@ export default function PriceSimulatorKika() {
         <div className="mt-4 flex items-start gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-2.5">
           <Info className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-xs text-gray-700 leading-relaxed">
-            <strong>「132,500円 × 通数」ではありません。</strong>
-            1通は50,000円、2通は80,000円、3〜5通は132,500円の定額です（いずれも税込・e-Apostille・PSA紙原本・DHL込み）。
-            全書類を1つの荷物に集約するため、通数が増えても<strong>国際送料は1回分のみ</strong>です。
-            5通の場合の1通あたり単価は26,500円で、単品依頼より割安になります。
+            <strong>「140,000円 × 通数」ではありません。</strong>
+            1通は60,000円、2通は90,000円、3〜5通は140,000円の定額です（いずれも税込・e-Apostille・PSA紙原本込み）。
+            全書類を1つの荷物に集約するため、通数が増えても<strong>国際送料は1回分（日本宛て6,000円）のみ</strong>です。
+            5通の場合の1通あたり単価は28,000円で、単品依頼より割安になります。
           </p>
         </div>
 

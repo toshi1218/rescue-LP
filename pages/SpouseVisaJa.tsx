@@ -40,7 +40,7 @@ export default function SpouseVisaJa() {
             '@type': 'UnitPriceSpecification',
             price: '80000',
             priceCurrency: 'JPY',
-            description: 'PSA出生証明書・婚姻証明書各1通のe-Certificate・e-Apostille・SECPA紙原本・DHL国際郵送を含む税込総額',
+            description: 'PSA出生証明書・婚姻証明書各1通のe-Certificate・e-Apostille・SECPA紙原本を含む税込料金（DHL国際送料別）',
           },
         },
         },
@@ -110,7 +110,7 @@ export default function SpouseVisaJa() {
           <dl className="grid grid-cols-2 gap-3 text-sm">
             <div className="bg-white rounded-lg border border-gray-100 p-3">
               <dt className="text-gray-500 text-xs mb-1">2通フルセット（税込）</dt>
-              <dd className="font-medium text-gray-800">80,000円（DHL込み）</dd>
+              <dd className="font-medium text-gray-800">80,000円（DHL国際送料別）</dd>
               <dd className="text-gray-400 text-xs mt-1">出生証明書＋婚姻証明書</dd>
             </div>
             <div className="bg-white rounded-lg border border-gray-100 p-3">
@@ -123,7 +123,7 @@ export default function SpouseVisaJa() {
             </div>
             <div className="bg-white rounded-lg border border-gray-100 p-3">
               <dt className="text-gray-500 text-xs mb-1">DHL国際配送</dt>
-              <dd className="font-medium text-gray-800">紙原本プランに含む</dd>
+              <dd className="font-medium text-gray-800">別途（日本宛て6,000円）</dd>
             </div>
           </dl>
           <div className="overflow-hidden rounded-xl border border-gray-100 shadow-sm text-sm mt-4">
@@ -133,9 +133,9 @@ export default function SpouseVisaJa() {
             </div>
             {[
               { label: 'PSA書類1通：e-Certificateのみ', price: '30,000円' },
-              { label: 'PSA書類1通：紙原本＋DHL（認証なし）', price: '40,000円' },
+              { label: 'PSA書類1通：紙原本（認証なし）', price: '40,000円' },
               { label: 'PSA書類1通：e-Apostille付き電子版', price: '40,000円' },
-              { label: 'PSA書類1通：フルセット', price: '50,000円' },
+              { label: 'PSA書類1通：フルセット', price: '60,000円' },
               { label: '出生証明書＋婚姻証明書：フルセット', price: '80,000円', bold: true },
             ].map((row, i) => (
               <div key={row.label} className={`grid grid-cols-[2fr_1fr] border-b border-gray-100 last:border-0 ${i % 2 === 0 ? 'bg-white' : 'bg-gray-50/60'}`}>

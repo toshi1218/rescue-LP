@@ -173,7 +173,7 @@ export default function PricingJa() {
             { name: '国際結婚準備パック', href: '/ja/kokusai-kekkon-guide/', desc: '出生証明書・CENOMAR 各1通（電子版・e-Apostille・紙原本）', price: '¥80,000', dhl: true, period: '約3〜4週間' },
             { name: '国際結婚準備パック（電子版）', href: '/ja/psa-ecertificate-nihon/', desc: '出生証明書・CENOMAR 各1通（電子版＋e-Apostille）。PDFで納品し、紙原本の発送はありません。', price: '¥65,000', period: '約1週間' },
             { name: '配偶者ビザ準備書類パック', href: '/ja/haigusha-visa-shorui/', desc: '出生証明書・婚姻証明書 各1通（電子版・e-Apostille・紙原本）', price: '¥80,000', dhl: true, period: '約3〜4週間' },
-            { name: '帰化申請書類パック', href: '/ja/kika-shinsei-guide/', desc: '3〜5通（PSA出生証明書、PSA婚姻証明書またはCENOMAR、NBIクリアランスなど）＋DFAアポスティーユ', price: '¥132,500〜', dhl: true, period: '約6〜10週間' },
+            { name: '帰化申請書類パック', href: '/ja/kika-shinsei-guide/', desc: '3〜5通（PSA出生証明書、PSA婚姻証明書またはCENOMAR、NBIクリアランスなど）＋DFAアポスティーユ', price: '¥140,000〜', dhl: true, period: '約6〜10週間' },
           ]}
         />
       </Group>
