@@ -39,12 +39,12 @@ export default function ApostilleFeeJa() {
           offers: {
             '@type': 'Offer',
             priceCurrency: 'JPY',
-            price: '50000',
+            price: '60000',
             priceSpecification: {
               '@type': 'UnitPriceSpecification',
-              price: '50000',
+              price: '60000',
               priceCurrency: 'JPY',
-              description: 'PSA e-Certificate・DFA e-Apostille・SECPA紙原本・DHL国際郵送を含む税込総額',
+              description: 'PSA e-Certificate・DFA e-Apostille・SECPA紙原本を含む税込料金（DHL国際送料別）',
             },
           },
         },
@@ -125,7 +125,7 @@ export default function ApostilleFeeJa() {
           {
             icon: <FileCheck className="w-4 h-4" />,
             title: '総額でいくらかかるか知りたい',
-            description: 'IGRSのPSA民事書類1通の代行料金は、e-Certificateのみ30,000円、紙原本＋DHL（認証なし）40,000円、e-Apostille付き電子版40,000円、フルセット50,000円です（すべて税込）。',
+            description: 'IGRSのPSA民事書類1通の代行料金は、e-Certificateのみ30,000円、紙原本（認証なし）40,000円、e-Apostille付き電子版40,000円、フルセット60,000円です（すべて税込。紙原本のDHL国際送料は別途、日本宛て6,000円）。',
           },
           {
             icon: <Globe className="w-4 h-4" />,
@@ -205,7 +205,7 @@ export default function ApostilleFeeJa() {
       <FaqSection
         items={[
           { q: governmentFeeQuestion, a: governmentFeeAnswer },
-          { q: '他社より高くなりませんか？', a: '他社の「1通○○円〜」は書類取得費用のみの場合があります。当社のPSA民事書類フルセット50,000円は、e-Certificate・e-Apostille・SECPA紙原本・DHL国際送料を含む税込総額です。' },
+          { q: '他社より高くなりませんか？', a: '他社の「1通○○円〜」は書類取得費用のみの場合があります。当社のPSA民事書類フルセット60,000円は、e-Certificate・e-Apostille・SECPA紙原本を含む税込料金です（DHL国際送料は別途、日本宛て6,000円）。' },
           { q: '日本への提出にアポスティーユは必要ですか？', a: '提出先によって異なります。PSAの出生証明書・婚姻証明書・CENOMARなどの民事書類は、2026年3月以降DFA e-Apostille（電子）のみが発行されます。提出先がe-Apostilleを受理するかを事前に確認してください。' },
           { q: '提出予定日に合わせてスケジュールを組んでもらえますか？', a: '提出予定日をお知らせいただければ、逆算してスケジュールをご案内します。現地機関の処理状況により前後する場合がありますが、進捗は随時ご報告しながら進めます。' },
         ]}

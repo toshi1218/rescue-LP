@@ -1,12 +1,85 @@
 import React from 'react';
 import PageLayout from '../components/PageLayout';
 import HeroBanner from '../components/HeroBanner';
-import Pricing from '../components/Pricing';
 import StepList from '../components/StepList';
 import CtaBox from '../components/CtaBox';
 import { useMeta } from '../lib/useMeta';
-import { SEO_YEAR_MONTH_JA, SEO_TITLE_BADGE_JA } from '../lib/seoDate';
-import { Info } from 'lucide-react';
+import { SEO_TITLE_BADGE_JA } from '../lib/seoDate';
+
+type Row = {
+  name: string;
+  desc?: string;
+  price: string;
+  dhl?: boolean;
+  period?: string;
+  note?: string;
+  href?: string;
+  id?: string;
+};
+
+function PriceList({ rows }: { rows: Row[] }) {
+  return (
+    <div className="divide-y divide-gray-100 rounded-2xl border border-gray-200 bg-white">
+      {rows.map((r) => (
+        <div key={r.name} id={r.id} className="scroll-mt-24 p-4 md:p-5">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="text-base font-bold leading-snug text-secondary">
+                {r.href ? (
+                  <a href={r.href} className="underline decoration-gray-300 underline-offset-4 hover:decoration-secondary">{r.name}</a>
+                ) : (
+                  r.name
+                )}
+              </p>
+              {r.desc && <p className="mt-1 text-sm leading-relaxed text-gray-600">{r.desc}</p>}
+            </div>
+            <div className="shrink-0 text-right">
+              <p className="whitespace-nowrap text-xl font-extrabold leading-none text-primary">{r.price}</p>
+              {r.dhl && <p className="mt-1 whitespace-nowrap text-xs text-gray-500">＋DHL送料</p>}
+            </div>
+          </div>
+          {(r.period || r.note) && (
+            <p className="mt-2 text-sm text-gray-500">
+              {r.period && <>納期の目安：{r.period}</>}
+              {r.period && r.note && <>　</>}
+              {r.note}
+            </p>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Group({ id, title, lead, children }: { id: string; title: string; lead?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section id={id} className="mb-10 scroll-mt-24">
+      <h2 className="text-xl font-bold text-secondary">{title}</h2>
+      {lead && <div className="mb-4 mt-2 text-sm leading-relaxed text-gray-600">{lead}</div>}
+      {!lead && <div className="mb-4" />}
+      {children}
+    </section>
+  );
+}
+
+function More({ summary, children }: { summary: string; children: React.ReactNode }) {
+  return (
+    <details className="mt-3 rounded-xl border border-gray-100 bg-gray-50/60 px-4 py-3">
+      <summary className="cursor-pointer text-sm font-bold text-secondary">{summary}</summary>
+      <div className="mt-3 space-y-2 text-sm leading-relaxed text-gray-600">{children}</div>
+    </details>
+  );
+}
+
+const JUMP = [
+  ['#psa', 'PSA証明書（出生・婚姻・CENOMAR）'],
+  ['#set', 'セットプラン（結婚・ビザ・帰化）'],
+  ['#nbi', 'NBIクリアランス'],
+  ['#lto', '外免切替（LTO）'],
+  ['#apostille', 'アポスティーユのみ'],
+  ['#online', 'オンライン申請・支払い代行'],
+  ['#support', 'その他のサポート'],
+];
 
 export default function PricingJa() {
   useMeta(
@@ -32,13 +105,105 @@ export default function PricingJa() {
     >
       <HeroBanner
         title="料金"
-        subtitle="PSA電子版のみ¥30,000、紙原本¥40,000、e-Apostille付き電子版¥40,000、フルセット¥60,000。NBI初回取得・LTO書類取得も標準¥60,000。追加手続き・海外送料は条件によりお見積もりします。"
+        subtitle="PSA証明書（出生・婚姻・CENOMAR）は1通 電子版のみ¥30,000、e-Apostille付き電子版¥40,000、紙原本¥40,000、フルセット¥60,000。NBI初回取得・外免切替（LTO）は¥60,000。紙の書類のDHL国際送料は別途（日本宛て¥6,000）です。"
         badges={['オンライン申請代行から対応', '無料お見積もり', '追加費用の後出しなし']}
         ctaText="無料でお見積もり"
         ctaHref="#contact"
         ctaService="料金のお見積もり"
-        lastUpdated="2026年9月3日"
+        lastUpdated="2026年12月6日"
       />
+
+      {/* 料金改定・共通の決まり */}
+      <div className="mb-8 rounded-2xl border border-amber-300 bg-amber-50/70 p-5 md:p-6">
+        <h2 className="mb-3 text-lg font-bold text-secondary">料金改定のお知らせ</h2>
+        <ul className="space-y-2 text-[15px] leading-relaxed text-gray-800">
+          <li>・このページの料金は、<strong>2026年12月18日のお申込みから</strong>適用します。12月17日までのお申込みは、ご案内済みのお見積もり額を適用します。</li>
+          <li>・紙の書類を送る<strong>DHL国際送料は、すべてのプランで別途</strong>です。日本宛ては6,000円、日本以外は送付先の国ごとにお見積もりします。電子版（PDF納品）には送料はかかりません。</li>
+          <li>・表示価格はすべて税込です。</li>
+        </ul>
+      </div>
+
+      {/* 目次 */}
+      <nav aria-label="料金の項目" className="mb-10">
+        <p className="mb-3 text-sm font-bold text-secondary">探している書類を選んでください</p>
+        <div className="flex flex-wrap gap-2">
+          {JUMP.map(([href, label]) => (
+            <a key={href} href={href} className="rounded-full border border-secondary/20 bg-white px-4 py-2 text-sm font-bold text-secondary hover:border-secondary/50">
+              {label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <Group
+        id="psa"
+        title="PSA証明書（出生証明書・婚姻証明書・CENOMAR）"
+        lead={<p>3種類とも同じ料金です。1通あたりの料金で、提出先が受け付ける形式に合わせて選べます。</p>}
+      >
+        <PriceList
+          rows={[
+            { name: '電子版のみ（e-Certificate）', desc: 'PDFで納品します。送料はかかりません。', price: '¥30,000', period: '約1週間' },
+            { name: '電子版＋DFA e-Apostille', desc: 'どちらもPDFで納品します。送料はかかりません。', price: '¥40,000', period: '約1週間' },
+            { name: '紙原本のみ（SECPA・認証なし）', desc: '紙の原本をDHLでお送りします。', price: '¥40,000', dhl: true, period: '約3〜4週間' },
+            { name: 'フルセット（電子版＋e-Apostille＋紙原本）', desc: '電子版とe-ApostilleはPDFで、紙の原本はDHLでお送りします。', price: '¥60,000', dhl: true, period: '約3〜4週間' },
+          ]}
+        />
+        <p className="mt-3 text-sm text-gray-600">
+          書類ごとの説明：
+          <a href="/ja/psa-shussei-cost/" className="font-bold text-secondary underline underline-offset-2">出生証明書</a>・
+          <a href="/ja/psa-kekkon-shomeisho/" className="font-bold text-secondary underline underline-offset-2">婚姻証明書</a>・
+          <a href="/ja/cenomar/" className="font-bold text-secondary underline underline-offset-2">CENOMAR</a>・
+          <a href="/ja/psa-input-support/" className="font-bold text-secondary underline underline-offset-2">電子版の申請代行</a>
+        </p>
+        <More summary="電子版で足りるか、紙原本まで必要か">
+          <p>フィリピン書類は、提出先によってe-Certificate・e-Apostille（電子）で足りる場合と、PSA紙原本の取得・国際発送まで必要な場合があります。</p>
+          <p><strong>PSA民事書類（出生・婚姻・CENOMAR等）のDFA認証はe-Apostille（電子）が原則</strong>です。NBIは2026年10月23日以降、アポスティーユ条約が適用される提出先向けにはeGovPHのNBI eClearanceにe-Apostilleが発行されます。LTO・PRCなどは書類と提出先ごとに確認します。</p>
+          <p>IGRSでは、提出先の要件に合わせて、電子で完結する方法と、紙原本の取得・発送を含む方法を分けてご案内します。不要な取得や発送を前提にせず、必要な範囲でお見積もりします。</p>
+          <p>提出先には「e-Certificate・e-Apostilleで受理されますか？PSAの紙原本も必要ですか？」と確認すると、必要なプランを絞り込めます。ご自身での確認が難しい場合は、下の<a href="#support" className="font-bold text-secondary underline underline-offset-2">行政・領事手続きサポート</a>として確認事項の整理や問い合わせも承ります。</p>
+        </More>
+      </Group>
+
+      <Group
+        id="set"
+        title="セットプラン（国際結婚・配偶者ビザ・帰化）"
+        lead={<p>手続きに必要な書類をまとめて取得します。</p>}
+      >
+        <PriceList
+          rows={[
+            { name: '国際結婚準備パック', href: '/ja/kokusai-kekkon-guide/', desc: '出生証明書・CENOMAR 各1通（電子版・e-Apostille・紙原本）', price: '¥80,000', dhl: true, period: '約3〜4週間' },
+            { name: '国際結婚準備パック（電子版）', href: '/ja/psa-ecertificate-nihon/', desc: '出生証明書・CENOMAR 各1通（電子版＋e-Apostille）。PDFで納品し、紙原本の発送はありません。', price: '¥65,000', period: '約1週間' },
+            { name: '配偶者ビザ準備書類パック', href: '/ja/haigusha-visa-shorui/', desc: '出生証明書・婚姻証明書 各1通（電子版・e-Apostille・紙原本）', price: '¥80,000', dhl: true, period: '約3〜4週間' },
+            { name: '帰化申請書類パック', href: '/ja/kika-shinsei-guide/', desc: '3〜5通（PSA出生証明書、PSA婚姻証明書またはCENOMAR、NBIクリアランスなど）＋DFAアポスティーユ', price: '¥140,000〜', dhl: true, period: '約6〜10週間' },
+          ]}
+        />
+      </Group>
+
+      <Group id="nbi" title="NBIクリアランス（無犯罪証明書）">
+        <PriceList
+          rows={[
+            { name: '初回取得＋DFA認証', href: '/ja/nbi-clearance/', desc: 'はじめて取得する方。NBI本局への申請・取得、必要な場合のeGovPH・e-Apostille申請サポート、紙原本の発送まで。', price: '¥60,000', dhl: true, period: '約4〜6週間', note: '着手金30,000円＋残金30,000円' },
+            { name: 'アポスティーユ代行', href: '/ja/nbi-clearance/', desc: 'NBIの取得歴がある方。eGovPHのNBI eClearance・DFA e-Apostilleの申請をサポートします。', price: '¥39,000〜', dhl: true, period: '約4〜6週間' },
+          ]}
+        />
+      </Group>
+
+      <Group id="lto" title="外免切替（LTO書類）">
+        <PriceList
+          rows={[
+            { name: '外免切替用のLTO書類一式', href: '/ja/gaimen-kirikae-guide/', desc: 'Certification・License History＋DFAアポスティーユ', price: '¥60,000', dhl: true, period: '約4〜6週間', note: '着手金30,000円＋残金30,000円' },
+            { name: 'LTOの免許記録確認', href: '/ja/lto-menkyo-kiroku-kakunin/', desc: 'お持ちの免許がLTOに記録されているかを現地で照会し、書面で報告します。', price: '¥40,000', period: '約1〜2週間' },
+          ]}
+        />
+        <p className="mt-3 text-sm text-gray-600">記録の不一致、Official Receiptの探索・再発行、追加書類が必要な場合は、着手前に別途お見積もりします。</p>
+      </Group>
+
+      <Group id="apostille" title="DFAアポスティーユのみ（書類をお持ちの方）">
+        <PriceList
+          rows={[
+            { name: 'DFAアポスティーユ（書類持込み）', desc: 'フィリピン国内で取得済みの書類や、以前取得した書類に後から認証が必要になった方向け。書類の種類と提出先を確認してから、適用される認証と発送をご案内します。NBIは提出先に応じてeGovPHの対象可否を確認します。', price: '¥39,000〜', dhl: true, period: '約4〜6週間' },
+          ]}
+        />
+      </Group>
 
       <CtaBox
         title="まずは無料でお見積もり"
@@ -49,143 +214,43 @@ export default function PricingJa() {
         trustNote="追加費用が出る場合は事前にご相談します"
       />
 
-      {/* DFA e-Apostilleオンライン申請・支払い代行 */}
-      <section className="mb-8">
-        <div className="mb-4">
-          <p className="text-xs font-bold tracking-wider text-primary mb-1">海外から申請する方へ</p>
-          <h2 className="text-xl font-bold text-secondary">DFA e-Apostille申請・支払い代行</h2>
-          <p className="mt-2 text-sm text-gray-600 leading-relaxed">
-            海外発行のカードがLinkBizで利用できず支払いが完了しない場合に、フィリピン国内での支払いを代行します。オンライン申請の入力からまとめてお任せいただくことも可能です。
-          </p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-primary/25 bg-primary/5 p-5 md:p-6">
-            <p className="text-xs font-bold tracking-wider text-primary mb-2">支払いのみ</p>
-            <h3 className="text-lg font-bold text-secondary mb-2">DFA／LinkBiz支払い代行</h3>
-            <p className="text-sm text-gray-700 leading-relaxed mb-4">
-              すでにDFAへの申請を完了している方向けです。支払い参照番号を確認し、フィリピン国内での支払い、確認可能な支払い状況の確認、完了画面の共有まで対応します。
-            </p>
-            <p className="text-2xl font-extrabold text-primary">¥16,500</p>
-            <p className="text-xs text-gray-500 mt-1">税込・当社代行手数料（DFA／LinkBizの実費は別途）</p>
-            <p className="mt-3 text-xs font-semibold text-secondary">支払い完了保証付き</p>
-            <a href="#contact" className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-secondary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-secondary-light">
-              支払い代行を依頼する
-            </a>
-          </div>
-          <div className="rounded-2xl border border-secondary/20 bg-white p-5 md:p-6">
-            <p className="text-xs font-bold tracking-wider text-secondary mb-2">入力からすべて代行</p>
-            <h3 className="text-lg font-bold text-secondary mb-2">オンライン申請入力＋支払い代行</h3>
-            <p className="text-sm text-gray-700 leading-relaxed mb-4">
-              お預かりした情報をもとにDFAオンライン申請を入力・送信し、フィリピン国内での支払いと完了確認までまとめて対応します。
-            </p>
-            <p className="text-2xl font-extrabold text-primary">¥27,500</p>
-            <p className="text-xs text-gray-500 mt-1">税込・当社代行手数料（DFA／LinkBizの実費は別途）</p>
-            <p className="mt-3 text-xs font-semibold text-secondary">申請送信・支払い完了保証付き</p>
-            <a href="#contact" className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-primary px-4 py-2.5 text-sm font-bold text-secondary transition-colors hover:bg-primary-hover">
-              入力から代行を依頼する
-            </a>
-          </div>
-        </div>
-        <p className="mt-3 text-xs text-gray-500 leading-relaxed">
+      <Group
+        id="online"
+        title="DFA e-Apostille オンライン申請・支払い代行"
+        lead={<p>海外発行のカードがLinkBizで使えず支払いが完了しない場合に、フィリピン国内での支払いを代行します。オンライン申請の入力からまとめてお任せいただくこともできます。</p>}
+      >
+        <PriceList
+          rows={[
+            { name: 'DFA／LinkBiz支払い代行', desc: 'DFAへの申請を済ませた方向け。支払い参照番号を確認し、フィリピン国内での支払い、確認可能な支払い状況の確認、完了画面の共有まで対応します。支払い完了保証付き。', price: '¥16,500', note: 'DFA／LinkBizの実費は別途' },
+            { name: 'オンライン申請入力＋支払い代行', desc: 'お預かりした情報をもとにDFAオンライン申請を入力・送信し、フィリピン国内での支払いと完了確認までまとめて対応します。申請送信・支払い完了保証付き。', price: '¥27,500', note: 'DFA／LinkBizの実費は別途' },
+          ]}
+        />
+        <p className="mt-3 text-xs leading-relaxed text-gray-500">
           正確で不足のない情報と有効期限内の参照番号を受領した後、合意した申請送信または国内支払いを完了できなかった場合は、該当する代行手数料を全額返金します。DFA／LinkBizその他の第三者費用は返金対象外です。DFAによる審査・却下・承認・発行・処理期間は保証対象ではありません。
         </p>
-      </section>
+      </Group>
 
-      {/* 行政・領事手続きサポート */}
-      <div className="rounded-2xl border border-primary/25 bg-primary/5 p-5 md:p-6 mb-6">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-          <div className="flex-1">
-            <p className="text-xs font-bold tracking-wider text-primary mb-2">オプションサービス</p>
-            <h2 className="text-lg font-bold text-secondary mb-2">行政・領事手続きの確認・問い合わせサポート</h2>
-            <p className="text-sm text-gray-700 leading-relaxed mb-3">
-              大使館・領事館・PSA・DFAなどへの英語での問い合わせ、必要書類や手続き順序の確認、提出先に確認すべきポイントの整理をサポートします。書類取得だけでなく、手続きに伴う確認作業そのものを減らしたい方向けです。
-            </p>
-            <ul className="space-y-1.5 text-sm text-gray-600">
-              <li>・関係機関への英語問い合わせ・回答内容の整理</li>
-              <li>・必要書類、手続き順序、確認事項の整理</li>
-              <li>・提出先ごとの運用確認に必要な質問事項の作成・フォロー</li>
-            </ul>
-          </div>
-          <div className="md:w-64 rounded-xl border border-primary/20 bg-white p-5 shadow-sm">
-            <p className="text-xs text-gray-500 mb-1">書類取得サービスへの追加</p>
-            <p className="text-2xl font-extrabold text-primary">¥33,000</p>
-            <p className="text-xs text-gray-500 mt-1">税込 / 1案件</p>
-            <a href="#contact" className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-secondary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-secondary-light">
-              対応可否を相談する
-            </a>
-          </div>
-        </div>
-        <p className="mt-4 text-xs text-gray-500 leading-relaxed">
-          ※本人出頭・本人署名・本人確認など、ご本人にしかできない行為は代行できません。公的機関の判断・回答内容・処理期間を保証するサービスではありません。複雑案件や調査量が多い案件は別途お見積もりします。
-        </p>
-      </div>
-
-      {/* 難案件の取得可否調査 */}
-      <div className="rounded-2xl border border-amber-300 bg-amber-50/70 p-5 md:p-6 mb-6">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-          <div className="flex-1">
-            <p className="text-xs font-bold tracking-wider text-amber-700 mb-2">特殊案件</p>
-            <h2 className="text-lg font-bold text-secondary mb-2">難しい案件の取得可否調査</h2>
-            <p className="text-sm text-gray-700 leading-relaxed mb-3">
-              通常の申請方法では対応可否を判断できない案件について、PSA・DFA・大使館などへの確認を行い、取得可能性と合法的な手続きルートを調査します。
-            </p>
-            <ul className="space-y-1.5 text-sm text-gray-600">
-              <li>・取得を妨げている条件と必要資料の確認</li>
-              <li>・代理申請の要件、代替記録、別ルートの調査</li>
-              <li>・主要段階の進捗報告と最終書面報告</li>
-            </ul>
-          </div>
-          <div className="md:w-64 rounded-xl border border-amber-300 bg-white p-5 shadow-sm">
-            <p className="text-xs text-gray-500 mb-1">取得可否調査・前払い</p>
-            <p className="text-2xl font-extrabold text-amber-700">¥55,000〜</p>
-            <p className="text-xs text-gray-500 mt-1">税込 / 目安2〜3週間</p>
-            <a href="#contact" className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-secondary px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-secondary-light">
-              有料調査について相談する
-            </a>
-          </div>
-        </div>
-        <p className="mt-4 text-xs text-gray-500 leading-relaxed">
-          ※調査は書類の取得を保証するものではありません。書類取得費、公的機関の手数料、弁護士等の専門家費用、その他の第三者費用は含まれません。追加費用が必要な場合は、着手前に内容と金額をご案内し、承認をいただいてから進めます。
-        </p>
-      </div>
-
-      <section id="psa-lcr-endorsement" className="mb-6 scroll-mt-24 rounded-2xl border border-primary/25 bg-primary/5 p-5 md:p-6">
-        <h2 className="mb-2 text-lg font-bold text-secondary">不鮮明なPSA訂正書類の再発行サポート</h2>
-        <p className="mb-3 text-sm leading-relaxed text-gray-700">
-          訂正手続きが済んでいても、PSA側の訂正証明書や関連書類が不鮮明で、訂正後の証明書を取得できないことがあります。必要に応じて登録地の地方民事登録局（LCR）への現地訪問を手配し、原本に基づく鮮明な認証謄本を取得します。LCRからPSAへの正式送付（Endorsement）が必要な場合は、LCRと調整し、PSAへの反映確認から訂正後の証明書の再取得まで支援します。
-        </p>
-        <p className="text-lg font-bold text-secondary">1件 ¥80,000〜・目安2〜3か月</p>
-        <p className="mb-3 mt-1 text-sm text-gray-600">登録地と書類の状況を確認し、対応範囲・費用・納期をお見積もりします。</p>
-        <p className="mb-4 text-xs text-gray-600"><a href="https://psa.gov.ph/civilregistration/problems-and-solutions/blurred" target="_blank" rel="noopener noreferrer" className="underline">PSA公式案内（不鮮明な記録）</a></p>
-        <p className="mb-4 text-sm text-gray-700">市役所・町役場の写しだけが必要な場合は <a href="/ja/lcr-shorui-shutoku/" className="font-bold text-secondary underline underline-offset-2">LCR書類の現地取得（60,000円〜）</a></p>
-        <a href="#contact" className="inline-flex items-center justify-center rounded-xl bg-secondary px-5 py-3 text-sm font-bold text-white hover:bg-secondary-light">PSAの再発行について相談する</a>
-      </section>
-
-      {/* 電子・紙で料金が変わる理由 */}
-      <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-5 mb-2">
-        <p className="text-sm font-bold text-gray-800 mb-3">電子版で完結できるか、紙原本まで必要かで料金が変わります</p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-3">
-          フィリピン書類は、提出先によってe-Certificate・e-Apostille（電子）で足りる場合と、PSA紙原本の取得・国際発送まで必要な場合があります。
-        </p>
-        <p className="text-sm text-gray-700 leading-relaxed mb-3">
-          <strong>PSA民事書類（出生・婚姻・CENOMAR等）のDFA認証はe-Apostille（電子）が原則</strong>です。NBIは2026年10月23日以降、アポスティーユ条約が適用される提出先向けにはeGovPHのNBI eClearanceにe-Apostilleが発行されます。LTO・PRCなどは書類と提出先ごとに確認します。
-        </p>
-        <p className="text-sm text-gray-600 leading-relaxed mb-4">
-          IGRSでは、提出先の要件に合わせて、電子で完結する方法と、紙原本の取得・発送を含む方法を分けてご案内します。不要な取得や発送を前提にせず、必要な範囲でお見積もりします。
-        </p>
-        <div className="rounded-lg border border-blue-200 bg-white p-4">
-          <p className="text-xs font-bold text-blue-700 mb-1">まず提出先に確認してください</p>
-          <p className="text-xs text-gray-600 leading-relaxed mb-2">
-            「e-Certificate・e-Apostilleで受理されますか？PSAの紙原本も必要ですか？」と確認すると、必要なプランを絞り込めます。
-          </p>
-          <p className="text-xs text-gray-500 leading-relaxed">
-            ご自身での確認が難しい場合は、上記の<strong>行政・領事手続きサポート</strong>として確認事項の整理や問い合わせも承ります。
-          </p>
-        </div>
-      </div>
-
-      {/* 料金カード */}
-      <Pricing />
+      <Group id="support" title="その他のサポート">
+        <PriceList
+          rows={[
+            { name: '行政・領事手続きの確認・問い合わせサポート', desc: '大使館・領事館・PSA・DFAなどへの英語での問い合わせ、必要書類や手続き順序の確認、提出先に確認すべきポイントの整理をサポートします。', price: '¥33,000', note: '書類取得サービスへの追加・1案件' },
+            { name: '難しい案件の取得可否調査', desc: '通常の申請方法では対応可否を判断できない案件について、PSA・DFA・大使館などへの確認を行い、取得可能性と合法的な手続きルートを調査します。', price: '¥55,000〜', period: '約2〜3週間', note: '前払い' },
+            { id: 'psa-lcr-endorsement', name: '不鮮明なPSA訂正書類の再発行サポート', desc: '訂正手続きが済んでいても、PSA側の書類が不鮮明で訂正後の証明書を取得できない場合に、登録地の地方民事登録局（LCR）と調整して再取得まで支援します。', price: '¥80,000〜', period: '約2〜3か月' },
+            { name: 'LCR書類の現地取得', href: '/ja/lcr-shorui-shutoku/', desc: '市役所・町役場の写しだけが必要な場合。', price: '¥60,000〜' },
+          ]}
+        />
+        <More summary="各サポートの内容と条件">
+          <p className="font-bold text-secondary">行政・領事手続きの確認・問い合わせサポート</p>
+          <p>・関係機関への英語問い合わせ・回答内容の整理<br />・必要書類、手続き順序、確認事項の整理<br />・提出先ごとの運用確認に必要な質問事項の作成・フォロー</p>
+          <p>※本人出頭・本人署名・本人確認など、ご本人にしかできない行為は代行できません。公的機関の判断・回答内容・処理期間を保証するサービスではありません。複雑案件や調査量が多い案件は別途お見積もりします。</p>
+          <p className="pt-2 font-bold text-secondary">難しい案件の取得可否調査</p>
+          <p>・取得を妨げている条件と必要資料の確認<br />・代理申請の要件、代替記録、別ルートの調査<br />・主要段階の進捗報告と最終書面報告</p>
+          <p>※調査は書類の取得を保証するものではありません。書類取得費、公的機関の手数料、弁護士等の専門家費用、その他の第三者費用は含まれません。追加費用が必要な場合は、着手前に内容と金額をご案内し、承認をいただいてから進めます。</p>
+          <p className="pt-2 font-bold text-secondary">不鮮明なPSA訂正書類の再発行サポート</p>
+          <p>必要に応じて登録地の地方民事登録局（LCR）への現地訪問を手配し、原本に基づく鮮明な認証謄本を取得します。LCRからPSAへの正式送付（Endorsement）が必要な場合は、LCRと調整し、PSAへの反映確認から訂正後の証明書の再取得まで支援します。登録地と書類の状況を確認し、対応範囲・費用・納期をお見積もりします。</p>
+          <p><a href="https://psa.gov.ph/civilregistration/problems-and-solutions/blurred" target="_blank" rel="noopener noreferrer" className="underline">PSA公式案内（不鮮明な記録）</a></p>
+        </More>
+      </Group>
 
       {/* 2段階決済 */}
       <StepList
@@ -210,14 +275,14 @@ export default function PricingJa() {
         ]}
       />
 
-      <div className="grid gap-4 md:grid-cols-2 mb-6">
+      <div className="mb-8 grid gap-4 md:grid-cols-2">
         <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-          <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-2">お支払い方法</p>
+          <p className="mb-2 text-sm font-bold text-secondary">お支払い方法</p>
           <p className="text-sm text-gray-600">クレジットカード（Visa・Mastercard・Amex・Apple Pay・Google Pay）または銀行振込</p>
-          <p className="text-xs text-gray-400 mt-1">いずれも着手金50%・書類写し確認後に残金50%の2回払い</p>
+          <p className="mt-1 text-xs text-gray-500">いずれも着手金50%・書類写し確認後に残金50%の2回払い</p>
         </div>
         <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
-          <p className="text-xs font-bold text-secondary uppercase tracking-wider mb-2">キャンセル・返金</p>
+          <p className="mb-2 text-sm font-bold text-secondary">キャンセル・返金</p>
           <ul className="space-y-1">
             <li className="text-sm text-gray-600">・着手前：全額返金</li>
             <li className="text-sm text-gray-600">・着手後・書類未取得：実費を除いて返金</li>
@@ -225,6 +290,35 @@ export default function PricingJa() {
             <li className="text-sm text-gray-600">・DHL発送後：返金不可</li>
           </ul>
         </div>
+      </div>
+
+      <div className="mb-8 grid gap-4 md:grid-cols-2">
+        <div className="rounded-xl border border-gray-100 bg-gray-50/50 p-5">
+          <p className="mb-2 text-sm font-bold text-secondary">料金が変わる主な要因</p>
+          <ul className="space-y-1 text-sm text-gray-600">
+            <li>・必要書類の数</li>
+            <li>・アポスティーユの有無</li>
+            <li>・特急対応の有無（緊急・急ぎの場合は追加料金をいただくことがあります）</li>
+            <li>・記載内容の不一致や補足確認の有無</li>
+            <li>・定型案件か個別案件か</li>
+          </ul>
+        </div>
+        <div className="rounded-xl border border-gray-100 bg-gray-50/50 p-5">
+          <p className="mb-2 text-sm font-bold text-secondary">すべてのプランに含まれないもの</p>
+          <ul className="space-y-1 text-sm text-gray-600">
+            <li>・日本の役所、出入国在留管理庁への提出代行</li>
+            <li>・行政書士、弁護士業務</li>
+            <li>・法的代理やビザ申請代理</li>
+            <li>・審査結果や許可の保証</li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="mb-6 rounded-xl border border-gray-100 bg-gray-50/50 p-5">
+        <p className="mb-2 text-sm font-bold text-secondary">必要な書類が分からない方へ</p>
+        <p className="text-sm leading-relaxed text-gray-600">
+          配偶者ビザ、帰化申請、国際結婚、外免切替、相続や各種届出などで必要になるフィリピン書類は、ケースによって異なります。IGRSは申請そのものの代理は行っていませんが、手続きに必要なフィリピン書類の取得をサポートしています。目的を添えてお問い合わせいただければ、必要な書類をご案内します。
+        </p>
       </div>
     </PageLayout>
   );
