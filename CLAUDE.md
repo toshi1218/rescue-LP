@@ -732,6 +732,14 @@ npm run build    # runs lint-seo.sh → vite build → prerender.ts
   場面の名前（Marriage documents など）から書類名に変えた: CENOMAR, PSA birth certificate, NBI／PSA marriage certificate／
   Apostille or embassy attestation／Civil registry (LCR) copy／VFS Global／Prices／About／Home。各項目の下に場面の一言を小さく添える。
   残る課題: NBI だけ・CENOMAR だけを探す人の専用ページが無い（今は結婚書類のページの中）。書類ごとのページは、型の使い回しにならない中身が書ける順に足す。
+- **CENOMAR と NBI の専用ページ（2026-12-06 ユーザー指示）**: `/cenomar-from-abroad/` と `/nbi-clearance-from-abroad/` を追加し、計10ページ。
+  型の使い回しを避けるため組み立てを変えた。CENOMAR＝「PSA の2通りの答え（CENOMAR／Advisory on Marriages）」の表→
+  注文前に照合する4項目の表→署名の照合（顧客対応マニュアル第11条）→法的婚姻要件具備証明書との違い→新しさ→料金。
+  NBI＝「2つの質問で道が決まる」（初めてか・名前は同じか→初回か更新か）→封筒に入れるもののチェック表（マニュアル第12条）→
+  更新の場合→遅れる原因3つ（ヒット・指紋の用紙・署名）→有効期間1年→料金。
+  類似度: ほかの T & D WS ページと 4〜5%、IGRS の英語73ページと 0%。メニューは CENOMAR／NBI clearance を独立させ、
+  結婚書類のページは「Marriage set」とした。結婚書類ページとトップの全国ネットワーク欄から2ページへリンクを張った。
+  書いていないこと: 実例、NBI の当日発行などの速さの約束、利用している申請サービスの名前（第3条）。
 - **見本の公開状態（2026-12-06）**: ユーザーが見本（claude.ai の artifact）を「リンクを知っている人は誰でも見られる」設定にした。本番サイトではなく、検索には出ない。
 - **未決定**: ドメイン、写真を載せるか、登録番号・住所・Messenger のリンク、取得できなかった場合の返金の扱い、実務の分担。
 
